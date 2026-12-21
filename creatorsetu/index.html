@@ -260,10 +260,10 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <div id="modal"></div>
 <script>
 const API='/api/creatorsetu',WA='919492727646';
-const CATS=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Other'];
+const CATS=['Salon & Beauty','Restaurant & Cafe','Corporate','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Other'];
 const CCATS=['Comedy','Food','Beauty','Fashion','Travel','Business','Lifestyle','Dance','Tech','Other'];
 const CITIES=['All India','Hyderabad','Vijayawada','Visakhapatnam','Guntur','Warangal','Nellore','Tirupati','Rajahmundry','Kakinada','Karimnagar','Khammam','Nizamabad','Bengaluru','Chennai','Mumbai','Delhi','Pune','Kolkata','Ahmedabad','Kochi','Coimbatore','Madurai','Mysuru','Jaipur','Lucknow','Indore','Bhopal','Nagpur','Surat','Vadodara','Patna','Bhubaneswar','Guwahati','Chandigarh','Thiruvananthapuram','Kozhikode','Salem','Trichy','Hubballi','Mangaluru','Goa','Dehradun','Raipur','Ranchi','Amritsar','Ludhiana','Agra','Varanasi','Meerut','Rajkot'];
-const SLIDES=[['/creatorsetu/assets/salon.webp','Salon','Salon reels that bring bookings','Creator shooting a reel in a salon'],['/creatorsetu/assets/restaurant.webp','Restaurant','Food reels that fill tables','Creator shooting a food reel in a restaurant'],['/creatorsetu/assets/software.webp','Software','Software company promotions that get downloads','Creator recording a software promotion'],['/creatorsetu/assets/events.webp','Events','Event promotions that get enquiries','Creator filming at a colourful event']];
+const SLIDES=[['/creatorsetu/assets/salon.webp','Salon','Salon reels that bring bookings','Creator shooting a reel in a salon'],['/creatorsetu/assets/restaurant.webp','Restaurant','Food reels that fill tables','Creator shooting a food reel in a restaurant'],['/creatorsetu/assets/software.webp','Corporate','Corporate promotions that get enquiries','Creator recording a corporate promotion'],['/creatorsetu/assets/events.webp','Events','Event promotions that get enquiries','Creator filming at a colourful event']];
 let DB={creators:[],campaigns:[],testimonials:[],pinSet:false,applications:0},cat='',ccat='',slide=0,timer;
 const v=id=>document.getElementById(id).value.trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -371,7 +371,7 @@ document.getElementById('cCat').innerHTML=CCATS.map(c=>`<option>${c}</option>`).
 document.getElementById('citySel').innerHTML=CITIES.map(c=>`<option>${c}</option>`).join('');
 document.getElementById('citySel').value=localStorage.getItem('csCity')||'All India';
 if(innerWidth<640)document.getElementById('postBtn').textContent='Post Free';
-const MQ=[['Salon & Beauty','mq-salon'],['Restaurant & Cafe','mq-restaurant'],['Software & Apps','mq-software'],['Events & Weddings','mq-events'],['Gym & Fitness','mq-gym'],['Retail & Shops','icon-shop'],['Services','mq-services'],['Reels','icon-reel'],['Stories','mq-stories'],['Shop Visits','mq-shopvisit'],['UGC Videos','icon-creators'],['Local Brands','icon-handshake']];
+const MQ=[['Salon & Beauty','mq-salon'],['Restaurant & Cafe','mq-restaurant'],['Corporate','mq-software'],['Events & Weddings','mq-events'],['Gym & Fitness','mq-gym'],['Retail & Shops','icon-shop'],['Services','mq-services'],['Reels','icon-reel'],['Stories','mq-stories'],['Shop Visits','mq-shopvisit'],['UGC Videos','icon-creators'],['Local Brands','icon-handshake']];
 document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span><img src="/creatorsetu/assets/${m[1]}.webp" alt="" loading="lazy">${m[0]}</span>`).join('');
 document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post free and creators join free. CreatorSetu earns 20% commission only when a deal happens.'],
 ['How does payment work?','Brand pays 50% advance by UPI to CreatorSetu. Creator posts the reel. Brand pays balance. Creator gets 80%.'],
