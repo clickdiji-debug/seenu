@@ -132,6 +132,14 @@ img{max-width:100%}section{scroll-margin-top:78px}
 }
 @media(max-width:380px){h1{font-size:32px}.logo small{display:none}.stat b{font-size:21px}.dealrow b{font-size:15px}}
 .herotoggle{max-width:520px;margin:14px auto}.herotoggle button{padding:8px 14px!important;font-size:13px;min-height:42px!important}
+#admin .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+#admin .stat{background:#fff;border:1px solid var(--line,#e7e2f5);border-radius:16px;padding:14px}
+#admin .stat b{font-size:26px;display:block;color:var(--strong)}
+#admin .stat span{font-size:13px;color:var(--muted)}
+#admin .ahead{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+#admin .ahead .search{flex:1;min-width:200px}
+#admin .acard{background:#fff;border:1px solid var(--line,#e7e2f5);border-radius:16px;padding:14px;margin:10px 0}
+#admin .acard .pill{padding:8px 14px;margin:6px 6px 0 0}
 </style></head><body>
 <header><div class="wrap hrow">
 <a class="logo" href="#top"><span class="mark"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span><span><b>Creator<span>Setu</span></b><small id="logoSub">by ClickDiji · All over India</small></span></a>
@@ -143,7 +151,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <div class="rise">
 <div class="greet"><i id="greetIcon"><img src="/creatorsetu/assets/icon-sun.webp" alt=""></i><span id="greet">Good morning!</span></div>
 <span class="badge"><img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="" loading="lazy"> All over India · Creators · Video editors · Local brands</span>
-<h1>Post your promotion work.<br>Creators and editors make reels.<br><span>Everyone earns.</span></h1>
+<h1>Post your promotion work.<br>Creators make reels.<br><span>Everyone earns.</span></h1>
 <p class="lead">Salon, restaurant, corporate, gym or events, any business can post work free. One easy platform. Companies find creators, video editors and camera persons near them. Everyone gets paid safely through CreatorSetu.</p>
 <div class="cityrow"><span class="citypill"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> Your city <select id="citySel" onchange="setCity(this.value)"></select></span>
 <button class="pill purple" onclick="useLocation()"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> Use my location</button></div>
@@ -202,7 +210,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 
 <div class="panel formwrap hide" id="creatorForm"><h3 class="fd">Join as Creator or Video Editor (Free)</h3>
 <div class="fgrid"><label>Your name<input class="finput" id="cName"></label>
-<label>Instagram ID<input class="finput" id="cInsta" placeholder="@yourname"></label>
+<label>Instagram ID (private, never shown)<input class="finput" id="cInsta" placeholder="yourname" required></label>
 <label>Followers<input class="finput" id="cFol" placeholder="10K"></label>
 <label>I am a<select class="finput" id="cType"><option>Creator</option><option>Video Editor</option><option>Videographer</option><option>Both Creator and Editor</option></select></label>
 <label>Skill<select class="finput" id="cCat"></select></label>
@@ -210,7 +218,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <label>Price per work (₹)<input class="finput" id="cPrice" type="number" placeholder="5000"></label></div>
 <label>Your WhatsApp number (private, never shown)<input class="finput" id="cPhone" type="tel" placeholder="98XXXXXXXX"></label>
 <button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('joinCreator',{name:v('cName'),instagram:v('cInsta'),followers:v('cFol'),category:v('cType')+' · '+v('cCat'),city:v('cCity'),price:v('cPrice'),phone:v('cPhone')},'Creator or editor join')">Join CreatorSetu</button>
-<p class="helper center"><img class="icimg" src="/creatorsetu/assets/icon-shield.webp" alt="" loading="lazy"> Your number is private. Brands book you through CreatorSetu.</p></div></section>
+<p class="helper center"><img class="icimg" src="/creatorsetu/assets/icon-shield.webp" alt="" loading="lazy"> Your Instagram ID and number stay hidden. Brands book you through CreatorSetu.</p></div></section>
 
 <section><div class="trust"><h2>Safe payment rules for both sides</h2>
 <p class="sub">Money moves through CreatorSetu, so brand and creator both stay safe.</p>
@@ -239,7 +247,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <p><b>1. How deals work.</b> Brands post promotion work, creators apply, and CreatorSetu fixes the deal between both sides.</p>
 <p><b>2. Commission.</b> CreatorSetu keeps 20% commission. Creator gets 80% of the deal amount.</p>
 <p><b>3. Payment.</b> Brand pays 50% advance first by UPI. After the content is posted, brand pays the balance and the creator is paid.</p>
-<p><b>4. Phone numbers hidden.</b> Contact happens only through CreatorSetu WhatsApp +91 94927 27646.</p>
+<p><b>4. Instagram ID and phone hidden.</b> They stay hidden on the website and are shared only after the deal is confirmed and advance is paid. Contact happens only through CreatorSetu WhatsApp +91 94927 27646.</p>
 <p><b>5. 6 month no bypass rule.</b> Brands and creators introduced through CreatorSetu must do deals through CreatorSetu for 6 months. Bypassing can remove your account and commission is still payable.</p>
 <p><b>6. Cancellation.</b> If work is cancelled before posting, advance refund is decided fairly by CreatorSetu.</p>
 <p><b>7. Content rules.</b> Content must be original and lawful. CreatorSetu can remove any listing or account that breaks these terms.</p>
@@ -248,7 +256,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <section><div style="max-width:48rem;margin:auto"><h2 class="center">Common questions</h2><div id="faqs"></div>
 <a class="pill green" style="width:100%;justify-content:center;padding:17px;margin-top:14px" href="https://wa.me/919492727646?text=Hi%20CreatorSetu" target="_blank" rel="noopener">WhatsApp CreatorSetu · +91 94927 27646</a></div></section>
 
-<section id="admin" class="hide"><div class="panel"><h2>Admin Panel</h2><div id="adminBody"></div></div></section>
+<section id="admin" class="hide"><div class="panel"><h2>CreatorSetu Dashboard</h2><p class="sub">All in one place. Who registered, who posted work, applications, deals and commission. Only you can see this.</p><div id="adminBody"></div></div></section>
 </div></main>
 
 <footer><span class="mark" style="margin:auto;width:56px;height:56px"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span>
@@ -302,14 +310,15 @@ document.getElementById('brandForm').classList.toggle('hide',t!=='brand');docume
 function heroTab(t){document.getElementById('heroBrand').classList.toggle('on',t==='brand');document.getElementById('heroCreator').classList.toggle('on',t==='creator');goForm(t)}
 function goForm(t){formTab(t);document.getElementById('start').scrollIntoView({behavior:'smooth'})}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
-async function submitForm(action,data,label){
+function cleanInsta(x){return String(x||'').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#\s]/)[0]}
+async function submitForm(action,data,label){if(data.instagram!==undefined)data.instagram=cleanInsta(data.instagram);
 if(Object.values(data).some(x=>x===''))return toast('Please fill all details');
 try{await api({action,...data});toast(label+' received! CreatorSetu will contact you on WhatsApp.');load()}
 catch(e){const msg=encodeURIComponent('Hi CreatorSetu, '+label+': '+Object.entries(data).filter(([k])=>k!=='phone').map(([k,val])=>k+': '+val).join(', '));
 if(confirm('Storage is connecting. Send this by WhatsApp instead so nothing is lost?'))location.href=`https://wa.me/${WA}?text=${msg}`}}
 function applySheet(id,brand){document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">
 <h2>Apply for ${esc(brand)}</h2><p class="sub">Your number stays hidden. CreatorSetu will contact you.</p>
-<label>Your name<input class="finput" id="aName"></label><label>Instagram ID<input class="finput" id="aInsta" placeholder="@yourname"></label>
+<label>Your name<input class="finput" id="aName"></label><label>Instagram ID (private, never shown)<input class="finput" id="aInsta" placeholder="yourname" required></label>
 <label>Your price (₹)<input class="finput" id="aPrice" type="number"></label>
 <label>WhatsApp number (private)<input class="finput" id="aPhone" type="tel"></label>
 <button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('apply',{campaignId:'${id}',name:v('aName'),instagram:v('aInsta'),price:v('aPrice'),phone:v('aPhone')},'Apply for ${esc(brand)}');closeModal()">Send Application</button>
@@ -337,7 +346,7 @@ document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div c
 :(DB.campaigns.length?`<div class="empty" style="grid-column:1/-1"><h3>No work found</h3><p class="sub">Try another search or category.</p></div>`:exCards);
 const pq=(document.getElementById('peopleSearch')?.value||'').toLowerCase();const crs=sort(DB.creators.filter(c=>JSON.stringify(c).toLowerCase().includes(pq)).filter(c=>{const k=c.category||'';if(!ccat||ccat==='All')return true;if(ccat==='Creators')return k.startsWith('Creator')||k.startsWith('Both');if(ccat==='Video Editors')return k.startsWith('Video Editor')||k.startsWith('Both')||k.endsWith('Video Editing');if(ccat==='Videography')return k.startsWith('Videographer')||k.endsWith('Videography');return k.endsWith(ccat)}));
 document.getElementById('creatorList').innerHTML=crs.length?crs.map(c=>`<div class="card"><div class="avatar">${esc((c.name||'C').slice(0,2).toUpperCase())}</div>
-<h3 style="margin-top:12px">${esc(c.name)}</h3><p class="handle">${esc(c.instagram)}</p><span class="tag">${esc(c.category)}</span><span class="tag"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> ${esc(c.city)}</span>
+<h3 style="margin-top:12px">${esc(c.name)}</h3><span class="tag">${esc(c.category)}</span><span class="tag"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> ${esc(c.city)}</span>
 <div class="kv"><div><span>Followers</span><b>${esc(c.followers)}</b></div><div><span>Per work</span><b>${inr(c.price)}</b></div></div>
 <a class="pill green" style="width:100%;justify-content:center" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi CreatorSetu, I want to book '+c.name)}" target="_blank" rel="noopener">Book via CreatorSetu</a></div>`).join('')
 :`<div class="empty" style="grid-column:1/-1"><div class="emo"><img class="" src="/creatorsetu/assets/icon-creators.webp" alt="Creators" loading="lazy"></div><h3>First creators and editors will show here</h3><p class="sub">Join free and your card shows here for brands.</p><button class="pill purple" onclick="goForm('creator')">Join Free</button></div>`;
@@ -348,22 +357,67 @@ document.getElementById('stApps').textContent=DB.applications||0}
 async function load(){try{const r=await fetch(API);if(r.ok)DB=await r.json()}catch(e){}render();if(location.hash==='#admin')adminView()}
 // Admin: private #admin link only, no public button
 let token=localStorage.getItem('csAdmin')||'';
+let AD=null,adminQ='',adminF='All';
+const waLink=ph=>'https://wa.me/91'+String(ph||'').replace(/\D/g,'').slice(-10);
+const fmtDate=t=>t?new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'';
+const typeOf=c=>{const k=c.category||'';return k.includes(' · ')?k.split(' · ')[0]:'Creator'};
+const skillOf=c=>{const k=c.category||'';return k.includes(' · ')?k.split(' · ').slice(1).join(' · '):k};
+const instaLink=h=>h?`<a href="https://instagram.com/${esc(cleanInsta(h))}" target="_blank" rel="noopener">@${esc(cleanInsta(h))}</a>`:'No Instagram ID';
 async function adminView(){const sec=document.getElementById('admin');sec.classList.remove('hide');sec.scrollIntoView();
 const el=document.getElementById('adminBody');
 if(!token){el.innerHTML=`<p class="sub">${DB.pinSet?'Enter your PIN':'First time: set your 4 to 6 digit PIN'}</p>
 <label>PIN<input class="finput" id="pin" type="password" inputmode="numeric" style="max-width:260px"></label>
-<button class="pill purple" onclick="adminLogin()">Open Admin Panel</button>`;return}
-try{const d=await api({action:'adminData',token});const steps=['Applied','Selected','Advance paid','Content posted','Completed'];
-el.innerHTML='<h3 class="fd">Deal Room</h3>'+(d.applications.map(a=>`<div class="card" style="margin:10px 0"><b>${esc(a.name)}</b> ${esc(a.instagram)} · ${esc(a.phone)} · ${inr(a.price)} · Commission 20%: ${inr((+a.price||0)*.2)}<br>
+<button class="pill purple" onclick="adminLogin()">Open Dashboard</button>`;return}
+try{AD=await api({action:'adminData',token});renderAdmin()}
+catch(e){token='';localStorage.removeItem('csAdmin');adminView()}}
+function renderAdmin(){const d=AD,el=document.getElementById('adminBody');if(!d)return;
+const q=adminQ.toLowerCase(),match=x=>!q||JSON.stringify(x).toLowerCase().includes(q);
+const steps=['Applied','Selected','Advance paid','Content posted','Completed'];
+const people=d.creators.filter(match).filter(c=>adminF==='All'||typeOf(c)===adminF||(adminF==='Video Editors'&&typeOf(c)==='Video Editor')||(adminF==='Creators'&&typeOf(c)==='Creator'));
+const work=d.campaigns.filter(match),apps=d.applications.filter(match);
+const deals=d.applications.filter(a=>a.step&&a.step!=='Applied');
+const earned=d.applications.filter(a=>a.step==='Completed').reduce((t,a)=>t+(+a.price||0)*.2,0);
+const pipeline=d.applications.filter(a=>['Advance paid','Content posted'].includes(a.step)).reduce((t,a)=>t+(+a.price||0)*.2,0);
+const waiting=d.testimonials.filter(t=>t.status==='pending');
+const campName=id=>{const c=d.campaigns.find(x=>x.id===id);return c?c.brand:'Work removed'};
+const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+el.innerHTML=`<div class="stats">
+${stat(d.campaigns.length,'Brands posted work')}
+${stat(d.creators.filter(c=>typeOf(c)==='Creator'||typeOf(c)==='Both Creator and Editor').length,'Creators registered')}
+${stat(d.creators.filter(c=>typeOf(c)==='Video Editor'||typeOf(c)==='Both Creator and Editor').length,'Video editors')}
+${stat(d.creators.filter(c=>typeOf(c)==='Videographer').length,'Videographers')}
+${stat(d.applications.length,'Applications')}
+${stat(deals.length,'Deals in progress or done')}
+${stat(inr(earned),'Commission earned')}
+${stat(waiting.length,'Reviews waiting')}
+</div>
+<p class="sub">Commission coming from live deals: <b>${inr(pipeline)}</b></p>
+<div class="ahead"><input class="search" placeholder="Search name, city, skill, Instagram ID, phone" value="${esc(adminQ)}" oninput="adminQ=this.value;renderAdmin();const i=document.querySelector('#admin .search');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+<select class="finput" style="max-width:220px" onchange="adminF=this.value;renderAdmin()">${['All','Creators','Video Editors','Videographer','Both Creator and Editor'].map(f=>`<option ${f===adminF?'selected':''}>${f}</option>`).join('')}</select>
+<button class="pill white" onclick="adminView()">Refresh</button></div>
+<h3 class="fd">Registered people (${people.length})</h3>`+
+(people.map(c=>`<div class="acard"><b>${esc(c.name)}</b> <span class="tag">${esc(typeOf(c))}</span><br>
+${esc(skillOf(c))} · ${esc(c.city)} · Followers ${esc(c.followers||'Not given')} · Price ${inr(c.price)}<br>
+Instagram: ${instaLink(c.instagram)} · Phone: ${esc(c.phone)} · Joined ${fmtDate(c.createdAt)}<br>
+<a class="pill green" href="${waLink(c.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+<button class="pill white" onclick="delItem('${c.id}')">Delete</button></div>`).join('')||'<p class="sub">Nobody registered yet.</p>')
++`<h3 class="fd">Posted work (${work.length})</h3>`+
+(work.map(c=>{const parts=(c.category||'').split(' · ');return `<div class="acard"><b>${esc(c.brand)}</b> <span class="tag">${esc(parts[0]||'')}</span><br>
+Category: ${esc(parts.slice(1).join(' · ')||c.category)} · ${esc(c.city)} · Budget <b>${inr(c.budget)}</b><br>
+${esc(c.details||'')}<br>Phone: ${esc(c.phone)} · Posted ${fmtDate(c.createdAt)}<br>
+<a class="pill green" href="${waLink(c.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+<button class="pill white" onclick="delItem('${c.id}')">Delete</button></div>`}).join('')||'<p class="sub">No work posted yet.</p>')
++`<h3 class="fd">Applications and Deal Room (${apps.length})</h3>`+
+(apps.map(a=>`<div class="acard"><b>${esc(a.name)}</b> applied for <b>${esc(campName(a.campaignId))}</b><br>
+Instagram: ${instaLink(a.instagram)} · Phone: ${esc(a.phone)} · Price ${inr(a.price)} · Your commission 20%: <b>${inr((+a.price||0)*.2)}</b> · Applied ${fmtDate(a.createdAt)}<br>
 <select class="finput" style="max-width:260px" onchange="setStep('${a.id}',this.value)">${steps.map(s=>`<option ${s===a.step?'selected':''}>${s}</option>`).join('')}</select>
-<a class="pill green" href="https://wa.me/91${esc(String(a.phone).replace(/\D/g,'').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('')||'<p class="sub">No applications yet.</p>')
-+'<h3 class="fd">Reviews waiting</h3>'+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card" style="margin:10px 0"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'<img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="star">'.repeat(t.stars)}<p>${esc(t.text)}</p>
-<button class="pill purple" onclick="reviewT('${t.id}',true)">Approve</button> <button class="pill white" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p class="sub">None.</p>')
-+`<h3 class="fd">Creators (${d.creators.length}) · Brand work (${d.campaigns.length})</h3>`
-+d.creators.map(c=>`<p>${esc(c.name)} · ${esc(c.city)} · ${esc(c.phone)} <button class="chip" onclick="delItem('${c.id}')">Delete</button></p>`).join('')
-+d.campaigns.map(c=>`<p>${esc(c.brand)} · ${esc(c.city)} · ${esc(c.phone)} <button class="chip" onclick="delItem('${c.id}')">Delete</button></p>`).join('')
-+'<button class="pill white" onclick="localStorage.removeItem(\'csAdmin\');location.hash=\'\';location.reload()">Logout</button>';
-}catch(e){token='';localStorage.removeItem('csAdmin');adminView()}}
+<a class="pill green" href="${waLink(a.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+<button class="pill white" onclick="delItem('${a.id}')">Delete</button></div>`).join('')||'<p class="sub">No applications yet.</p>')
++`<h3 class="fd">Reviews waiting (${waiting.length})</h3>`+
+(waiting.map(t=>`<div class="acard"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'<img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="star">'.repeat(t.stars)}<p>${esc(t.text)}</p>
+<button class="pill purple" onclick="reviewT('${t.id}',true)">Approve</button>
+<button class="pill white" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p class="sub">No reviews waiting.</p>')
++'<button class="pill white" onclick="localStorage.removeItem(\'csAdmin\');location.hash=\'\';location.reload()">Logout</button>'}
 async function adminLogin(){try{const r=await api({action:DB.pinSet?'adminLogin':'adminSetup',pin:v('pin')});token=r.token;localStorage.setItem('csAdmin',token);adminView()}catch(e){toast('Wrong PIN or storage connecting: '+e.message)}}
 async function setStep(id,step){await api({action:'setStep',token,id,step});toast('Deal step updated');adminView()}
 async function reviewT(id,approve){await api({action:'reviewTestimonial',token,id,approve});adminView()}
@@ -378,7 +432,7 @@ const MQ=[['Salon & Beauty','mq-salon'],['Restaurant & Cafe','mq-restaurant'],['
 document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span><img src="/creatorsetu/assets/${m[1]}.webp" alt="" loading="lazy">${m[0]}</span>`).join('');
 document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post free. Creators, video editors and videographers join free. CreatorSetu earns 20% commission only when a deal happens.'],
 ['How does payment work?','Brand pays 50% advance by UPI to CreatorSetu. Work is posted or delivered. Brand pays balance. Creator or editor gets 80%.'],
-['Will my phone number show?','No. Numbers stay hidden. All contact is through CreatorSetu WhatsApp.'],
+['Will my Instagram ID or phone number show?','No. Instagram ID and phone stay hidden on the website. They are shared only after the deal is confirmed and advance is paid. All contact is through CreatorSetu WhatsApp.'],
 ['Which cities?','All over India. Your city creators, editors and local brands come on top.'],
 ['Can brand and creator or editor deal directly later?','For 6 months after introduction, deals must go through CreatorSetu. This is in the Terms.'],
 ['I am a small shop. Can I post?','Yes. Salon, restaurant, gym, software company, events, any business can post work.'],
