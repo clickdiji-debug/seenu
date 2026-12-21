@@ -140,6 +140,11 @@ img{max-width:100%}section{scroll-margin-top:78px}
 #admin .ahead .search{flex:1;min-width:200px}
 #admin .acard{background:#fff;border:1px solid var(--line,#e7e2f5);border-radius:16px;padding:14px;margin:10px 0}
 #admin .acard .pill{padding:8px 14px;margin:6px 6px 0 0}
+nav.centre a.on,footer a.on{color:var(--accent);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.reviewbtn{justify-content:center;min-height:50px;padding:14px 24px;margin-top:4px}
+#reviewForm{scroll-margin-top:92px}
+#reviewForm h3{margin:0 0 4px;font-size:22px}
+@media(max-width:640px){.reviewbtn{width:100%;max-width:340px}#reviewForm{scroll-margin-top:82px}}
 </style></head><body>
 <header><div class="wrap hrow">
 <a class="logo" href="#top"><span class="mark"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span><span><b>Creator<span>Setu</span></b><small id="logoSub">by ClickDiji · All over India</small></span></a>
@@ -232,12 +237,13 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <a class="pill white" href="#terms">Read in Terms</a></div></div></section>
 
 <section id="reviews"><div class="teaser"><div class="stars"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"></div>
-<h2>What brands &amp; creators say</h2><p class="sub">Real reviews only. Every review shows after CreatorSetu approves it.</p>
+<h2>Real experiences from brands and creators</h2><p class="sub">Real reviews only. Every review shows after CreatorSetu approves it.</p>
+<button class="pill purple reviewbtn" id="shareExperienceBtn" type="button" aria-controls="reviewForm" aria-expanded="false" onclick="openReviewForm()">Share your experience</button>
 <div id="reviewList" style="text-align:left;max-width:44rem;margin:18px auto"></div>
-<button class="pill purple" onclick="document.getElementById('reviewForm').classList.toggle('hide')">Open Testimonials Page</button>
 <div id="reviewForm" class="hide" style="text-align:left;max-width:34rem;margin:22px auto 0">
+<h3 class="fd">Share your experience</h3><p class="sub" style="margin:0 0 12px">Your review will show after CreatorSetu approves it.</p>
 <label>Name<input class="finput" id="rName"></label>
-<label>I am a<select class="finput" id="rRole"><option>Creator</option><option>Video Editor</option><option>Brand</option></select></label>
+<label>I am a<select class="finput" id="rRole"><option>Brand</option><option>Creator</option><option>Video Editor</option></select></label>
 <label>Stars<select class="finput" id="rStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
 <label>Your review<textarea class="finput" id="rText" rows="3"></textarea></label>
 <button class="pill purple" style="width:100%;justify-content:center" onclick="submitForm('addTestimonial',{name:v('rName'),role:v('rRole'),stars:v('rStars'),text:v('rText')},'Review')">Send Review</button></div>
@@ -262,7 +268,7 @@ img{max-width:100%}section{scroll-margin-top:78px}
 <footer><span class="mark" style="margin:auto;width:56px;height:56px"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span>
 <p class="fd" style="font-size:20px;color:var(--text)"><b>Creator<span style="color:var(--accent)">Setu</span></b></p>
 <p>The bridge between local brands, creators and video editors, all over India. A ClickDiji venture.</p>
-<p><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#terms">Terms &amp; Conditions</a><a href="#start">Join Free</a><a href="mailto:hello@clickdiji.com">hello@clickdiji.com</a></p></footer>
+<p><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#reviews" data-open-review="true">Share your experience</a><a href="#terms">Terms &amp; Conditions</a><a href="#start">Join Free</a><a href="mailto:hello@clickdiji.com">hello@clickdiji.com</a></p></footer>
 
 <nav class="bottomnav">
 <a href="#work" class="on"><i><img class="" src="/creatorsetu/assets/icon-briefcase.webp" alt="" loading="lazy"></i>Work</a><a href="#creators"><i><img class="" src="/creatorsetu/assets/icon-creators.webp" alt="" loading="lazy"></i>Creators</a><a href="#start"><i><img class="" src="/creatorsetu/assets/icon-join.webp" alt="" loading="lazy"></i>Join Free</a><a href="#reviews"><i><img class="" src="/creatorsetu/assets/icon-star.webp" alt="" loading="lazy"></i>Reviews</a><a href="#terms"><i><img class="" src="/creatorsetu/assets/icon-terms.webp" alt="" loading="lazy"></i>Terms</a>
@@ -354,7 +360,12 @@ document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testim
 :'<p class="sub center">No reviews yet. First review can be yours.</p>';
 document.getElementById('stWork').textContent=DB.campaigns.length;document.getElementById('stCreators').textContent=DB.creators.length;
 document.getElementById('stApps').textContent=DB.applications||0}
-async function load(){try{const r=await fetch(API);if(r.ok)DB=await r.json()}catch(e){}render();if(location.hash==='#admin')adminView()}
+function setActiveNav(hash){document.querySelectorAll('nav.centre a[href^="#"],footer a[href^="#"],.bottomnav a[href^="#"]').forEach(a=>{const on=a.getAttribute('href')===hash&&!a.dataset.openReview;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function goSection(hash,behavior='smooth'){const el=document.querySelector(hash);if(!el)return false;setActiveNav(hash);if(location.hash!==hash)history.pushState(null,'',hash);el.scrollIntoView({behavior,block:'start'});return true}
+function openReviews(){return goSection('#reviews')}
+function openReviewForm(){const form=document.getElementById('reviewForm'),btn=document.getElementById('shareExperienceBtn');form.classList.remove('hide');if(btn)btn.setAttribute('aria-expanded','true');setActiveNav('#reviews');if(location.hash!=='#reviews')history.pushState(null,'','#reviews');requestAnimationFrame(()=>{form.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.getElementById('rName').focus({preventScroll:true}),450)})}
+function bindSectionNav(){document.querySelectorAll('a[href^="#"]').forEach(a=>{const hash=a.getAttribute('href');if(!hash||hash==='#'||hash==='#admin')return;a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.openReview){openReviewForm();return}goSection(hash)})})}
+async function load(){try{const r=await fetch(API);if(r.ok)DB=await r.json()}catch(e){}render();if(location.hash==='#admin')adminView();else if(location.hash&&document.querySelector(location.hash))requestAnimationFrame(()=>goSection(location.hash,'auto'))}
 // Admin: private #admin link only, no public button
 let token=localStorage.getItem('csAdmin')||'';
 let AD=null,adminQ='',adminF='All';
@@ -439,6 +450,6 @@ document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post
 ['I am a video editor. Can I join?','Yes. Video editors and videographers can join free, apply for editing, instant reels and videography work, and get paid 80% through CreatorSetu.'],
 ['How do I start?','Brand: tap Post Work. Creator or editor: tap Join Free. Or WhatsApp +91 94927 27646.']]
 .map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
-greet();buildCar();autoCar();calc();howTab('brand');load();
-addEventListener('hashchange',()=>{if(location.hash==='#admin')adminView()});
+bindSectionNav();setActiveNav(location.hash||'#work');greet();buildCar();autoCar();calc();howTab('brand');load();
+addEventListener('hashchange',()=>{if(location.hash==='#admin')adminView();else if(location.hash)goSection(location.hash)});
 </script></body></html>
