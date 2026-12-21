@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreatorSetu | Brands and Creators, All Over India</title>
 <meta name="description" content="CreatorSetu connects local brands with Telugu creators across India. Post your promotion work. Creators make reels. Everyone earns.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/creatorsetu/assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbfaff;--surface:#fff;--text:#1b1235;--dim:#5f5680;--border:#e6def7;--accent:#7c3aed;--strong:#5b21b6;--tint:#f1ebff;--amber:#ffb020;--amber-tint:#fff4dc}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-h1,h2,h3,.fd{font-family:Sora,system-ui,sans-serif}.wrap{max-width:92rem;margin:auto;padding:0 2rem}
+h1,h2,h3,.fd{font-family:Sora,system-ui,sans-serif}.wrap{max-width:84rem;margin:auto;padding:0 2rem}
 header{position:sticky;top:0;z-index:50;background:rgba(251,250,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
 .logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text)}
@@ -83,24 +83,24 @@ footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:
 .bottomnav a{text-align:center;text-decoration:none;color:var(--dim);font-size:11px;font-weight:800}.bottomnav a i{display:block;font-style:normal;font-size:20px}.bottomnav a.on{color:var(--strong)}
 .postbtn{padding:10px 16px}.logo small{font-size:10px}h1{font-size:40px}.panel,.trust{padding:24px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+.mark{overflow:hidden;padding:0}.mark img{width:100%;height:100%;object-fit:cover;display:block}.icon{overflow:hidden;padding:0}.icon img{width:100%;height:100%;object-fit:cover;display:block}.empty .emo img{width:110px;height:110px;object-fit:cover;border-radius:26px;box-shadow:0 14px 30px rgba(91,33,182,.16)}.icimg{width:24px;height:24px;object-fit:cover;border-radius:7px;vertical-align:-6px}.icimg.lg{width:30px;height:30px;border-radius:9px;vertical-align:-9px}.greet i{overflow:hidden;padding:0}.greet i img{width:100%;height:100%;object-fit:cover;display:block}.bottomnav a i img{width:26px;height:26px;object-fit:cover;border-radius:8px;display:block;margin:0 auto 2px}.citypill img{width:24px;height:24px;object-fit:cover;border-radius:7px}.tag img{width:16px;height:16px;object-fit:cover;border-radius:4px;vertical-align:-3px}</style></head><body>
 <header><div class="wrap hrow">
-<a class="logo" href="#top"><span class="mark">🤝</span><span><b>Creator<span>Setu</span></b><small id="logoSub">by ClickDiji · All over India</small></span></a>
+<a class="logo" href="#top"><span class="mark"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span><span><b>Creator<span>Setu</span></b><small id="logoSub">by ClickDiji · All over India</small></span></a>
 <nav class="centre"><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#terms">Terms</a></nav>
 <button class="pill purple postbtn" onclick="goForm('brand')"><span id="postBtn">Post Work</span></button>
 </div></header>
 <main id="top"><div class="wrap">
 <div class="hero"><div class="blob"></div><div class="hgrid">
 <div class="rise">
-<div class="greet"><i id="greetIcon">🌅</i><span id="greet">Good morning!</span></div>
-<span class="badge">✦ All over India · Local creators · Local brands</span>
+<div class="greet"><i id="greetIcon"><img src="/creatorsetu/assets/icon-sun.webp" alt=""></i><span id="greet">Good morning!</span></div>
+<span class="badge"><img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="" loading="lazy"> All over India · Local creators · Local brands</span>
 <h1>Post your promotion work.<br>Creators make reels.<br><span>Everyone earns.</span></h1>
 <p class="lead">Salon, restaurant, software company, gym or events — any business can post work free. Telugu creators near you apply, make the reel, and get paid safely through CreatorSetu.</p>
-<div class="cityrow"><span class="citypill">📍 Your city <select id="citySel" onchange="setCity(this.value)"></select></span>
-<button class="pill white" onclick="useLocation()">◎ Use my location</button></div>
+<div class="cityrow"><span class="citypill"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> Your city <select id="citySel" onchange="setCity(this.value)"></select></span>
+<button class="pill white" onclick="useLocation()"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> Use my location</button></div>
 <p class="helper">Your city creators and local brands come on top. Change city anytime.</p>
-<div class="ctas"><button class="pill purple cta" onclick="goForm('brand')">🏪 I am a Brand — Post</button>
-<button class="pill white cta" onclick="goForm('creator')">🎬 I am a Creator — Find Work</button></div>
+<div class="ctas"><button class="pill purple cta" onclick="goForm('brand')"><img class="icimg lg" src="/creatorsetu/assets/icon-shop.webp" alt="" loading="lazy"> I am a Brand — Post</button>
+<button class="pill white cta" onclick="goForm('creator')"><img class="icimg lg" src="/creatorsetu/assets/icon-reel.webp" alt="" loading="lazy"> I am a Creator — Find Work</button></div>
 <div class="stats"><div class="stat"><b id="stWork">0</b><span>Promotion works open</span></div>
 <div class="stat"><b id="stCreators">0</b><span>Creators joined</span></div>
 <div class="stat"><b id="stApps">0</b><span>Applications</span></div></div>
@@ -130,7 +130,7 @@ footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:
 <section id="work"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
 <div><h2>Promotion work across India — creators, apply!</h2><p class="sub">Your city work comes first. Phone numbers stay hidden.</p></div>
 <button class="pill purple" onclick="goForm('brand')">Post Your Promotion</button></div>
-<input class="search" id="search" placeholder="🔎 Search salon, restaurant, city…" oninput="render()">
+<input class="search" id="search" placeholder="Search salon, restaurant, city…" oninput="render()">
 <div class="chips" id="workChips"></div><div class="grid3" id="campaigns"></div></section>
 
 <section id="creators"><div class="band">
@@ -149,7 +149,7 @@ footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:
 <label>Work details<textarea class="finput" id="bDetails" rows="3" placeholder="What reel do you want?"></textarea></label>
 <label>Your WhatsApp number (private, never shown)<input class="finput" id="bPhone" type="tel" placeholder="98XXXXXXXX"></label>
 <button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('postCampaign',{brand:v('bBrand'),category:v('bCat'),city:v('bCity'),budget:v('bBudget'),details:v('bDetails'),phone:v('bPhone')},'Brand work')">Post My Promotion</button>
-<p class="helper center">🔒 Your number is private. Contact only through CreatorSetu WhatsApp.</p></div>
+<p class="helper center"><img class="icimg" src="/creatorsetu/assets/icon-shield.webp" alt="" loading="lazy"> Your number is private. Contact only through CreatorSetu WhatsApp.</p></div>
 
 <div class="panel formwrap hide" id="creatorForm"><h3 class="fd">Join as Creator — Free</h3>
 <div class="fgrid"><label>Your name<input class="finput" id="cName"></label>
@@ -160,20 +160,20 @@ footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:
 <label>Price per reel (₹)<input class="finput" id="cPrice" type="number" placeholder="5000"></label></div>
 <label>Your WhatsApp number (private, never shown)<input class="finput" id="cPhone" type="tel" placeholder="98XXXXXXXX"></label>
 <button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('joinCreator',{name:v('cName'),instagram:v('cInsta'),followers:v('cFol'),category:v('cCat'),city:v('cCity'),price:v('cPrice'),phone:v('cPhone')},'Creator join')">Join CreatorSetu</button>
-<p class="helper center">🔒 Your number is private. Brands book you through CreatorSetu.</p></div></section>
+<p class="helper center"><img class="icimg" src="/creatorsetu/assets/icon-shield.webp" alt="" loading="lazy"> Your number is private. Brands book you through CreatorSetu.</p></div></section>
 
 <section><div class="trust"><h2>Safe payment rules — for both sides</h2>
 <p class="sub">Money moves through CreatorSetu, so brand and creator both stay safe.</p>
 <div class="grid" style="margin-top:20px">
-<div class="glass"><div class="icon">💰</div><h3>50% advance first</h3><p>Brand pays half before work starts, by UPI to CreatorSetu.</p></div>
-<div class="glass"><div class="icon">🎬</div><h3>Reel posted</h3><p>Creator makes and posts the reel, sends the link.</p></div>
-<div class="glass"><div class="icon">✅</div><h3>Balance paid</h3><p>Brand pays the balance. Creator gets 80% of the deal.</p></div>
-<div class="glass"><div class="icon">🤝</div><h3>20% commission</h3><p>CreatorSetu keeps 20% for bringing and managing the deal.</p></div></div>
+<div class="glass"><div class="icon"><img class="" src="/creatorsetu/assets/icon-advance.webp" alt="50% advance" loading="lazy"></div><h3>50% advance first</h3><p>Brand pays half before work starts, by UPI to CreatorSetu.</p></div>
+<div class="glass"><div class="icon"><img class="" src="/creatorsetu/assets/icon-reel.webp" alt="Reel posted" loading="lazy"></div><h3>Reel posted</h3><p>Creator makes and posts the reel, sends the link.</p></div>
+<div class="glass"><div class="icon"><img class="" src="/creatorsetu/assets/icon-wallet.webp" alt="Balance paid" loading="lazy"></div><h3>Balance paid</h3><p>Brand pays the balance. Creator gets 80% of the deal.</p></div>
+<div class="glass"><div class="icon"><img class="" src="/creatorsetu/assets/icon-handshake.webp" alt="20% commission" loading="lazy"></div><h3>20% commission</h3><p>CreatorSetu keeps 20% for bringing and managing the deal.</p></div></div>
 <div class="glass" style="margin-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
-<p style="margin:0"><b>🔒 Phone numbers stay hidden.</b> Brands and creators introduced here must deal through CreatorSetu for 6 months.</p>
+<p style="margin:0"><b><img class="icimg" src="/creatorsetu/assets/icon-shield.webp" alt="" loading="lazy"> Phone numbers stay hidden.</b> Brands and creators introduced here must deal through CreatorSetu for 6 months.</p>
 <a class="pill white" href="#terms">Read in Terms</a></div></div></section>
 
-<section id="reviews"><div class="teaser"><div class="stars">★★★★★</div>
+<section id="reviews"><div class="teaser"><div class="stars"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"><img class="icimg lg" src="/creatorsetu/assets/icon-star.webp" alt="star" loading="lazy"></div>
 <h2>What brands &amp; creators say</h2><p class="sub">Real reviews only. Every review shows after CreatorSetu approves it.</p>
 <div id="reviewList" style="text-align:left;max-width:44rem;margin:18px auto"></div>
 <button class="pill purple" onclick="document.getElementById('reviewForm').classList.toggle('hide')">Open Testimonials Page</button>
@@ -196,18 +196,18 @@ footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:
 </div></section>
 
 <section><div style="max-width:48rem;margin:auto"><h2 class="center">Common questions</h2><div id="faqs"></div>
-<a class="pill green" style="width:100%;justify-content:center;padding:17px;margin-top:14px" href="https://wa.me/919492727646?text=Hi%20CreatorSetu" target="_blank" rel="noopener">💬 WhatsApp CreatorSetu · +91 94927 27646</a></div></section>
+<a class="pill green" style="width:100%;justify-content:center;padding:17px;margin-top:14px" href="https://wa.me/919492727646?text=Hi%20CreatorSetu" target="_blank" rel="noopener">WhatsApp CreatorSetu · +91 94927 27646</a></div></section>
 
 <section id="admin" class="hide"><div class="panel"><h2>Admin Panel</h2><div id="adminBody"></div></div></section>
 </div></main>
 
-<footer><span class="mark" style="margin:auto">🤝</span>
+<footer><span class="mark" style="margin:auto;width:56px;height:56px"><img src="/creatorsetu/assets/logo-handshake.webp" alt="CreatorSetu logo"></span>
 <p class="fd" style="font-size:20px;color:var(--text)"><b>Creator<span style="color:var(--accent)">Setu</span></b></p>
 <p>The bridge between local brands and creators, all over India. A ClickDiji venture.</p>
 <p><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#terms">Terms &amp; Conditions</a><a href="#start">Join Free</a><a href="mailto:hello@clickdiji.com">hello@clickdiji.com</a></p></footer>
 
 <nav class="bottomnav">
-<a href="#work" class="on"><i>💼</i>Work</a><a href="#creators"><i>👥</i>Creators</a><a href="#start"><i>✨</i>Join Free</a><a href="#reviews"><i>⭐</i>Reviews</a><a href="#terms"><i>📜</i>Terms</a>
+<a href="#work" class="on"><i><img class="" src="/creatorsetu/assets/icon-briefcase.webp" alt="" loading="lazy"></i>Work</a><a href="#creators"><i><img class="" src="/creatorsetu/assets/icon-creators.webp" alt="" loading="lazy"></i>Creators</a><a href="#start"><i><img class="" src="/creatorsetu/assets/icon-join.webp" alt="" loading="lazy"></i>Join Free</a><a href="#reviews"><i><img class="" src="/creatorsetu/assets/icon-star.webp" alt="" loading="lazy"></i>Reviews</a><a href="#terms"><i><img class="" src="/creatorsetu/assets/icon-terms.webp" alt="" loading="lazy"></i>Terms</a>
 </nav>
 <div id="modal"></div>
 <script>
@@ -222,7 +222,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
 function greet(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-document.getElementById('greetIcon').textContent=h<12?'🌅':h<17?'☀️':'🌇';
+
 const city=localStorage.getItem('csCity');document.getElementById('greet').textContent=g+'!'+(city&&city!=='All India'?' '+city:'');
 document.getElementById('logoSub').textContent='by ClickDiji · '+(city&&city!=='All India'?city:'All over India')}
 function setCity(c){localStorage.setItem('csCity',c);greet();render()}
@@ -243,10 +243,10 @@ function calc(){const a=+document.getElementById('amt').value;document.getElemen
 document.getElementById('moneyRows').innerHTML=[['Brand pays total',a,'a'],['Creator gets 80%',a*.8,'b'],['CreatorSetu commission 20%',a*.2,'a'],['Advance first 50%',a/2,'b']]
 .map(r=>`<div class="mrow ${r[2]}"><span>${r[0]}</span><b>${inr(r[1])}</b></div>`).join('')
 +`<p class="helper">Example: ${inr(a)} deal = creator ${inr(a*.8)}, CreatorSetu ${inr(a*.2)}.</p>`}
-const HOW={brand:[['📝','Post your work','Tell us your business, city and budget. Posting is free.'],['👥','Creators apply','Local Telugu creators apply. Numbers stay hidden.'],['💰','Pay 50% advance','Deal fixed, pay half by UPI to CreatorSetu.'],['🎬','Reel goes live','Creator posts, you pay balance. Everyone earns.']],
-creator:[['✨','Join free','Add your Instagram, city, category and price.'],['💼','Apply for work','See brand work in your city and apply in one tap.'],['🎬','Make the reel','Deal fixed with 50% advance safety. Post the reel.'],['💸','Get paid 80%','Balance comes, you get 80% of the deal.']]};
+const HOW={brand:[['icon-post-work','Post your work','Tell us your business, city and budget. Posting is free.'],['icon-creators','Creators apply','Local Telugu creators apply. Numbers stay hidden.'],['icon-advance','Pay 50% advance','Deal fixed, pay half by UPI to CreatorSetu.'],['icon-reel','Reel goes live','Creator posts, you pay balance. Everyone earns.']],
+creator:[['icon-join','Join free','Add your Instagram, city, category and price.'],['icon-briefcase','Apply for work','See brand work in your city and apply in one tap.'],['icon-reel','Make the reel','Deal fixed with 50% advance safety. Post the reel.'],['icon-wallet','Get paid 80%','Balance comes, you get 80% of the deal.']]};
 function howTab(t){document.getElementById('tabBrand').classList.toggle('on',t==='brand');document.getElementById('tabCreator').classList.toggle('on',t==='creator');
-document.getElementById('howGrid').innerHTML=HOW[t].map((s,i)=>`<div class="card"><div class="icon">${s[0]}</div><span class="tag">Step ${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
+document.getElementById('howGrid').innerHTML=HOW[t].map((s,i)=>`<div class="card"><div class="icon"><img src="/creatorsetu/assets/${s[0]}.webp" alt="" loading="lazy"></div><span class="tag">Step ${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
 function formTab(t){document.getElementById('formBrand').classList.toggle('on',t==='brand');document.getElementById('formCreator').classList.toggle('on',t==='creator');
 document.getElementById('brandForm').classList.toggle('hide',t!=='brand');document.getElementById('creatorForm').classList.toggle('hide',t!=='creator')}
 function goForm(t){formTab(t);document.getElementById('start').scrollIntoView({behavior:'smooth'})}
@@ -270,17 +270,17 @@ function render(){const city=localStorage.getItem('csCity')||'All India',q=(docu
 chips('workChips',CATS,cat,'setCat');chips('creatorChips',CCATS,ccat,'setCcat');
 const sort=a=>[...a].sort((x,y)=>(y.city===city)-(x.city===city));
 const camps=sort(DB.campaigns.filter(c=>(!cat||c.category===cat)&&JSON.stringify(c).toLowerCase().includes(q)));
-document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div class="card"><span class="tag">${esc(c.category)}</span>${c.city===city?`<span class="tag">📍 In ${esc(city)}</span>`:''}
+document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div class="card"><span class="tag">${esc(c.category)}</span>${c.city===city?`<span class="tag"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> In ${esc(city)}</span>`:''}
 <h3 style="margin-top:10px">${esc(c.brand)}</h3><p>${esc(c.city)} · Budget <b>${inr(c.budget)}</b></p><p>${esc(c.details)}</p>
 <button class="pill purple" onclick="applySheet('${c.id}','${esc(c.brand).replace(/'/g,'')}')">Apply</button></div>`).join('')
-:`<div class="empty" style="grid-column:1/-1"><div class="emo">🏪</div><h3>Your promotion will show here first</h3><p class="sub">No work posted yet. Salon, restaurant, software company, gym or events — post your work.</p><button class="pill purple" onclick="goForm('brand')">Post Work</button></div>`;
+:`<div class="empty" style="grid-column:1/-1"><div class="emo"><img class="" src="/creatorsetu/assets/icon-shop.webp" alt="Brand promotion" loading="lazy"></div><h3>Your promotion will show here first</h3><p class="sub">No work posted yet. Salon, restaurant, software company, gym or events — post your work.</p><button class="pill purple" onclick="goForm('brand')">Post Work</button></div>`;
 const crs=sort(DB.creators.filter(c=>!ccat||c.category===ccat));
 document.getElementById('creatorList').innerHTML=crs.length?crs.map(c=>`<div class="card"><div class="avatar">${esc((c.name||'C').slice(0,2).toUpperCase())}</div>
-<h3 style="margin-top:12px">${esc(c.name)}</h3><p class="handle">${esc(c.instagram)}</p><span class="tag">${esc(c.category)}</span><span class="tag">📍 ${esc(c.city)}</span>
+<h3 style="margin-top:12px">${esc(c.name)}</h3><p class="handle">${esc(c.instagram)}</p><span class="tag">${esc(c.category)}</span><span class="tag"><img class="icimg" src="/creatorsetu/assets/icon-location.webp" alt="" loading="lazy"> ${esc(c.city)}</span>
 <div class="kv"><div><span>Followers</span><b>${esc(c.followers)}</b></div><div><span>Per reel</span><b>${inr(c.price)}</b></div></div>
 <a class="pill green" style="width:100%;justify-content:center" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi CreatorSetu, I want to book creator '+c.name)}" target="_blank" rel="noopener">Book via CreatorSetu</a></div>`).join('')
-:`<div class="empty" style="grid-column:1/-1"><div class="emo">🎬</div><h3>First creators will show here</h3><p class="sub">Join as Creator and your card shows here for brands.</p><button class="pill purple" onclick="goForm('creator')">Join as Creator — Free</button></div>`;
-document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testimonials.map(t=>`<div class="card" style="margin:10px 0"><span class="stars" style="font-size:17px">${'★'.repeat(t.stars)}</span><p><b>${esc(t.name)}</b> · ${esc(t.role)}</p><p>${esc(t.text)}</p></div>`).join('')
+:`<div class="empty" style="grid-column:1/-1"><div class="emo"><img class="" src="/creatorsetu/assets/icon-creators.webp" alt="Creators" loading="lazy"></div><h3>First creators will show here</h3><p class="sub">Join as Creator and your card shows here for brands.</p><button class="pill purple" onclick="goForm('creator')">Join as Creator — Free</button></div>`;
+document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testimonials.map(t=>`<div class="card" style="margin:10px 0"><span class="stars" style="font-size:17px">${'<img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="star">'.repeat(t.stars)}</span><p><b>${esc(t.name)}</b> · ${esc(t.role)}</p><p>${esc(t.text)}</p></div>`).join('')
 :'<p class="sub center">No reviews yet. First review can be yours.</p>';
 document.getElementById('stWork').textContent=DB.campaigns.length;document.getElementById('stCreators').textContent=DB.creators.length;
 document.getElementById('stApps').textContent=DB.applications||0}
@@ -296,7 +296,7 @@ try{const d=await api({action:'adminData',token});const steps=['Applied','Select
 el.innerHTML='<h3 class="fd">Deal Room</h3>'+(d.applications.map(a=>`<div class="card" style="margin:10px 0"><b>${esc(a.name)}</b> ${esc(a.instagram)} · ${esc(a.phone)} · ${inr(a.price)} · Commission 20%: ${inr((+a.price||0)*.2)}<br>
 <select class="finput" style="max-width:260px" onchange="setStep('${a.id}',this.value)">${steps.map(s=>`<option ${s===a.step?'selected':''}>${s}</option>`).join('')}</select>
 <a class="pill green" href="https://wa.me/91${esc(String(a.phone).replace(/\D/g,'').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('')||'<p class="sub">No applications yet.</p>')
-+'<h3 class="fd">Reviews waiting</h3>'+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card" style="margin:10px 0"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'★'.repeat(t.stars)}<p>${esc(t.text)}</p>
++'<h3 class="fd">Reviews waiting</h3>'+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card" style="margin:10px 0"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'<img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt="star">'.repeat(t.stars)}<p>${esc(t.text)}</p>
 <button class="pill purple" onclick="reviewT('${t.id}',true)">Approve</button> <button class="pill white" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p class="sub">None.</p>')
 +`<h3 class="fd">Creators (${d.creators.length}) · Brand work (${d.campaigns.length})</h3>`
 +d.creators.map(c=>`<p>${esc(c.name)} · ${esc(c.city)} · ${esc(c.phone)} <button class="chip" onclick="delItem('${c.id}')">Delete</button></p>`).join('')
@@ -314,7 +314,7 @@ document.getElementById('citySel').innerHTML=CITIES.map(c=>`<option>${c}</option
 document.getElementById('citySel').value=localStorage.getItem('csCity')||'All India';
 if(innerWidth<640)document.getElementById('postBtn').textContent='Post Free';
 const MQ=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Reels','Stories','Shop Visits','UGC Videos','Local Brands'];
-document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span>✦ ${m}</span>`).join('');
+document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span><img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt=""> ${m}</span>`).join('');
 document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post free and creators join free. CreatorSetu earns 20% commission only when a deal happens.'],
 ['How does payment work?','Brand pays 50% advance by UPI to CreatorSetu. Creator posts the reel. Brand pays balance. Creator gets 80%.'],
 ['Will my phone number show?','No. Numbers stay hidden. All contact is through CreatorSetu WhatsApp.'],
