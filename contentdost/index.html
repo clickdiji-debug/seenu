@@ -149,6 +149,27 @@ input[type=month]{color-scheme:dark}
 @media(max-width:380px){.heroAnim{height:20rem}.phoneCard{width:11rem;height:17.6rem}.calCard{width:12.4rem}.phoneCard .hookText{font-size:1.28rem}}
 @media(prefers-reduced-motion:reduce){.heroAnim .glow,.phoneCard,.calCard,.marqueeTrack{animation:none!important}}
 
+
+/* rotating hook slides (5) */
+.phoneCard{transition:background .65s ease}
+.phoneSlide{display:flex;flex-direction:column;flex:1;transition:opacity .35s ease,transform .35s ease}
+.phoneSlide.changing{opacity:0;transform:translateX(22px)}
+.phoneCard.s1{background:linear-gradient(165deg,#5d7a1e 0%,#31451a 34%,#1c2410 62%,#4a2114 100%)}
+.phoneCard.s2{background:linear-gradient(165deg,#8e2a63 0%,#5c1d4d 38%,#2a1230 68%,#571f35 100%)}
+.phoneCard.s3{background:linear-gradient(165deg,#a34d12 0%,#6e2c10 38%,#2e1608 68%,#5c1d10 100%)}
+.phoneCard.s4{background:linear-gradient(165deg,#0f5f6e 0%,#0b3d55 40%,#081c2e 70%,#0d3b2e 100%)}
+.phoneCard.s5{background:linear-gradient(165deg,#4b2a9e 0%,#2c1d6e 40%,#140f38 70%,#1d2a5c 100%)}
+.phoneCard.s2 .hookPill{background:#ff2e88;box-shadow:0 8px 20px rgba(255,46,136,.4)}
+.phoneCard.s3 .hookPill{background:#ff7a1a;box-shadow:0 8px 20px rgba(255,122,26,.4)}
+.phoneCard.s4 .hookPill{background:#00b8c9;box-shadow:0 8px 20px rgba(0,184,201,.4)}
+.phoneCard.s5 .hookPill{background:#7c5cff;box-shadow:0 8px 20px rgba(124,92,255,.45)}
+.phoneCard.s2 .scriptsReady{color:#ffb3d4}.phoneCard.s3 .scriptsReady{color:#ffc38a}
+.phoneCard.s4 .scriptsReady{color:#8ef0e2}.phoneCard.s5 .scriptsReady{color:#c4b5ff}
+.slideDots{display:flex;gap:.45rem;margin-top:1rem}
+.slideDots span{width:.55rem;height:.55rem;border-radius:999px;background:rgba(255,255,255,.35);cursor:pointer;transition:all .3s ease}
+.slideDots span.on{width:1.5rem;background:#fff}
+@media(prefers-reduced-motion:reduce){.phoneSlide{transition:none}}
+
 /* realistic 3D icons (embedded) + smaller calendar */
 .ic{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.35em;border-radius:30%;background-size:cover;background-position:center;flex:none}
 .ic-lg{width:2rem;height:2rem;vertical-align:-.55rem}
@@ -200,10 +221,13 @@ input[type=month]{color-scheme:dark}
     
     <div class="heroAnim" aria-hidden="true">
       <div class="glow"></div>
-      <div class="phoneCard">
-        <span class="hookPill">FIRST 3 SEC · HOOK</span>
-        <div class="hookText">Even after the shop closes, watch it on your phone</div>
-        <div class="scriptsReady">3 scripts ready · pick one</div>
+      <div class="phoneCard s1" id="phoneCard">
+        <div class="phoneSlide" id="phoneSlide">
+          <span class="hookPill" id="slidePill">FIRST 3 SEC · HOOK</span>
+          <div class="hookText" id="slideText">Even after the shop closes, watch it on your phone</div>
+          <div class="scriptsReady" id="slideFoot">3 scripts ready · pick one</div>
+        </div>
+        <div class="slideDots" id="slideDots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
       </div>
       <div class="calCard">
         <div class="calTitle"><i class="ic ic-calendar " aria-hidden="true"></i>MONTHLY CALENDAR</div>
@@ -742,6 +766,39 @@ $('adminLogout').onclick=async()=>{try{await api({action:'logout',token:adminTok
 window.addEventListener('hashchange',()=>location.reload());
 /* init */
 greet();loadMe();recommend(3);adminInit();
+/* rotating hero hook slides */
+(function(){
+  const slides=[
+    {cls:'s1',pill:'FIRST 3 SEC · HOOK',text:'Even after the shop closes, watch it on your phone',foot:'3 scripts ready · pick one'},
+    {cls:'s2',pill:'SALON · HOOK',text:'New haircut, new confidence. Walk in, glow out',foot:'Salon scripts ready · pick one'},
+    {cls:'s3',pill:'FIRST BITE · HOOK',text:'First bite lone telustundi, enduku crowd full oo',foot:'Restaurant scripts ready · pick one'},
+    {cls:'s4',pill:'GYM · HOOK',text:'Day 1 kashtam, Day 30 mirror answer istundi',foot:'Gym scripts ready · pick one'},
+    {cls:'s5',pill:'BUSINESS · HOOK',text:'Manual work tho time waste? Software tho easy',foot:'Business scripts ready · pick one'}
+  ];
+  const card=$('phoneCard'),inner=$('phoneSlide'),dots=[...document.querySelectorAll('#slideDots span')];
+  if(!card||!inner)return;
+  let i=0,timer=null,paused=false;
+  const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    inner.classList.add('changing');
+    setTimeout(()=>{
+      const sl=slides[i];
+      card.className='phoneCard '+sl.cls;
+      $('slidePill').textContent=sl.pill;
+      $('slideText').textContent=sl.text;
+      $('slideFoot').textContent=sl.foot;
+      dots.forEach((d,k)=>d.classList.toggle('on',k===i));
+      inner.classList.remove('changing');
+    },reduced?0:350);
+  }
+  function start(){if(reduced||timer)return;timer=setInterval(()=>{if(!paused&&!document.hidden)show(i+1);},2500);}
+  dots.forEach((d,k)=>d.onclick=()=>show(k));
+  ['mouseenter','touchstart'].forEach(e=>card.addEventListener(e,()=>paused=true,{passive:true}));
+  ['mouseleave','touchend','touchcancel'].forEach(e=>card.addEventListener(e,()=>paused=false,{passive:true}));
+  start();
+})();
+
 </script>
 </body>
 </html>
