@@ -1,135 +1,328 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CreatorSetu | Brands and Creators, All Over India</title>
-<meta name="description" content="CreatorSetu connects local brands with Telugu creators across India. Brands post promotion work, creators make reels, everyone earns.">
+<meta name="description" content="CreatorSetu connects local brands with Telugu creators across India. Post your promotion work. Creators make reels. Everyone earns.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf7ff;color:#1c1033}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7ddff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
-.logo{font-weight:800;font-size:22px;color:#580adc}.logo span{color:#1c1033}
-nav a{margin-left:14px;color:#1c1033;text-decoration:none;font-weight:600;font-size:14px}
-.wrap{max-width:1000px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#4201c8,#7b2ff7);color:#fff;border-radius:20px;padding:28px 20px;text-align:center}
-.hero h1{margin:8px 0;font-size:clamp(24px,5vw,40px);line-height:1.2}
-.greet{font-weight:700;opacity:.95}.btn{display:inline-block;background:#fff;color:#4201c8;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;margin:6px;text-decoration:none}
-.btn.p{background:#580adc;color:#fff}.btn.g{background:#25d366;color:#fff}
-.card{background:#fff;border:1px solid #e7ddff;border-radius:16px;padding:18px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #d9ccff;border-radius:10px;margin:6px 0 12px;font-size:16px}
-label{font-weight:700;font-size:14px}.muted{color:#665a85;font-size:14px}.badge{background:#efe7ff;color:#4201c8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
-.carousel{display:flex;gap:10px;overflow-x:auto;padding:10px 0}.chip{flex:0 0 auto;background:#fff;border:2px solid #e7ddff;border-radius:14px;padding:16px;font-weight:800;cursor:pointer}
-.chip.on{border-color:#580adc;color:#580adc}
-footer{text-align:center;padding:24px;color:#665a85}footer a{color:#580adc}
-.hide{display:none}.stars{color:#f5a623;font-size:18px}
-@media(max-width:640px){nav a{margin-left:8px;font-size:13px}.hero{padding:22px 14px}}
+:root{--bg:#fbfaff;--surface:#fff;--text:#1b1235;--dim:#5f5680;--border:#e6def7;--accent:#7c3aed;--strong:#5b21b6;--tint:#f1ebff;--amber:#ffb020;--amber-tint:#fff4dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3,.fd{font-family:Sora,system-ui,sans-serif}.wrap{max-width:72rem;margin:auto;padding:0 1rem}
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.logo{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text)}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 24px rgba(124,58,237,.3)}
+.logo b{font-family:Sora;font-size:21px}.logo b span{color:var(--accent)}.logo small{display:block;color:var(--dim);font-size:11px;font-weight:600}
+nav.centre{display:flex;gap:22px}nav.centre a{color:var(--text);text-decoration:none;font-weight:700;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-family:Sora;font-weight:700;border-radius:999px;padding:12px 20px;font-size:14px;transition:.2s}
+.pill:hover{transform:translateY(-2px)}.purple{background:var(--accent);color:#fff;box-shadow:0 12px 26px rgba(124,58,237,.28)}
+.white{background:#fff;color:var(--strong);border:2px solid var(--border)}.green{background:#25d366;color:#0b3d20}
+.hero{position:relative;padding:34px 0 10px}.blob{position:absolute;right:-90px;top:-40px;width:320px;height:320px;background:var(--tint);border-radius:50%;filter:blur(30px);opacity:.9;z-index:-1}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+.greet{display:flex;align-items:center;gap:9px;color:var(--strong);font-family:Sora;font-weight:800}
+.greet i{width:34px;height:34px;border-radius:50%;background:var(--amber-tint);display:grid;place-items:center;font-style:normal}
+.badge{display:inline-block;margin:14px 0;background:var(--amber);color:#3a2700;font-weight:800;font-size:12px;padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 16px;font-weight:800}h1 span{color:var(--accent)}
+.lead{color:var(--dim);font-size:17px;line-height:1.6;max-width:34rem}
+.cityrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 6px}
+.citypill{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 8px 8px 16px;font-weight:700;font-size:14px}
+select,input,textarea{font:inherit}.citypill select{border:0;background:var(--tint);border-radius:999px;padding:8px 12px;font-weight:700;color:var(--strong)}
+.helper{color:var(--dim);font-size:13px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.cta{flex:1;min-width:210px;justify-content:center;border-radius:18px;padding:17px 18px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px}
+.stat b{font-family:Sora;font-size:28px;color:var(--accent);display:block}.stat span{color:var(--dim);font-size:12px;font-weight:700}
+.car{position:relative;border-radius:2rem;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 50px rgba(91,33,182,.22);background:linear-gradient(140deg,#ede9fe,#ddd6fe)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px}
+.slide.on{opacity:1}.slide .emo{font-size:96px;filter:drop-shadow(0 16px 20px rgba(91,33,182,.3));animation:float 3.5s ease-in-out infinite}
+.slide h3{font-size:26px;margin:0}.slide p{color:var(--dim);margin:0;font-weight:600}
+.s1{background:linear-gradient(140deg,#f5f3ff,#e9d5ff)}.s2{background:linear-gradient(140deg,#fff7ed,#fed7aa)}.s3{background:linear-gradient(140deg,#eff6ff,#bfdbfe)}.s4{background:linear-gradient(140deg,#fdf2f8,#fbcfe8)}
+.cap{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:3}
+.dots{position:absolute;bottom:18px;right:18px;display:flex;gap:6px;z-index:3}.dots i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.6}.dots i.on{opacity:1;background:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.chip{border:2px solid var(--border);background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;font-family:Sora}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.deal{background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px;box-shadow:0 16px 36px rgba(91,33,182,.12)}
+.deal small{letter-spacing:.14em;color:var(--dim);font-weight:800}.dealrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:10px}
+.dealrow b{font-family:Sora;font-size:19px;display:block}.dealrow .p{color:var(--accent)}.dealrow span{color:var(--dim);font-size:12px;font-weight:700}
+.marquee{margin:36px 0 6px;background:var(--accent);color:#fff;overflow:hidden;padding:13px 0;transform:rotate(-.4deg)}
+.mtrack{display:flex;gap:34px;white-space:nowrap;font-family:Sora;font-weight:800;animation:mq 26s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}.rise{animation:rise .7s both}
+section{padding:42px 0 8px}h2{font-size:clamp(27px,4vw,38px);letter-spacing:-.02em;margin:0 0 10px}.sub{color:var(--dim);line-height:1.6}
+.panel{background:#fff;border:1px solid var(--border);border-radius:2rem;padding:28px;box-shadow:0 16px 40px rgba(91,33,182,.07)}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--accent);height:34px}.bigamt{font-family:Sora;font-size:40px;font-weight:800;color:var(--strong)}
+.mrow{display:flex;justify-content:space-between;gap:14px;border-radius:16px;padding:15px 18px;margin:10px 0;font-weight:700}.mrow b{font-family:Sora}
+.mrow.a{background:var(--tint)}.mrow.b{background:var(--amber-tint)}
+.tabs{display:inline-flex;background:var(--tint);border-radius:999px;padding:5px;margin:14px 0 22px}.tabs button{border:0;background:transparent;padding:11px 22px;border-radius:999px;font-family:Sora;font-weight:800;cursor:pointer;color:var(--strong)}
+.tabs button.on{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.3)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:22px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(91,33,182,.12)}
+.icon{width:50px;height:50px;border-radius:16px;background:var(--tint);display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{color:var(--dim);line-height:1.55;font-size:14px}
+.band{background:rgba(241,235,255,.65);border-radius:2rem;padding:8px 22px 30px;margin-top:34px}
+.tag{display:inline-block;background:var(--tint);color:var(--strong);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;margin:2px 4px 2px 0}
+.empty{border:2px dashed #cfc0f5;border-radius:2rem;padding:42px 22px;text-align:center;background:#fff}
+.empty .emo{font-size:46px}.search{width:100%;max-width:430px;border:2px solid var(--border);border-radius:999px;padding:14px 20px;background:#fff;font-size:15px}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:19px}
+.handle{color:var(--accent);font-weight:800}.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.kv div{background:var(--bg);border-radius:14px;padding:11px}.kv span{color:var(--dim);font-size:11px;font-weight:800;display:block}
+.formwrap{max-width:44rem;margin:auto}.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{font-weight:800;font-size:13px;display:block;margin-top:6px}
+.finput{width:100%;border:2px solid var(--border);border-radius:14px;padding:13px 15px;margin:7px 0 13px;background:#fff;font-size:16px}
+.finput:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--tint)}
+.trust{background:var(--accent);color:#fff;border-radius:2rem;padding:34px 28px}.trust h2{color:#fff}.trust .sub{color:#e9e2ff}
+.glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:20px}.glass p{color:#efe9ff}
+.teaser{background:var(--amber-tint);border-radius:2rem;padding:36px 28px;text-align:center}.stars{color:#f59e0b;font-size:24px;letter-spacing:4px}
+details{background:#fff;border:1px solid var(--border);border-radius:22px;padding:18px 22px;margin:12px 0}summary{font-family:Sora;font-weight:800;cursor:pointer}details p{color:var(--dim);line-height:1.6}
+footer{text-align:center;padding:46px 16px 30px;color:var(--dim)}footer a{color:var(--strong);font-weight:700;text-decoration:none;margin:0 8px}
+.bottomnav{display:none}.hide{display:none!important}.center{text-align:center}
+.modal{position:fixed;inset:0;background:rgba(27,18,53,.55);z-index:80;display:grid;place-items:end center}
+.sheet{background:#fff;width:100%;max-width:34rem;border-radius:28px 28px 0 0;padding:26px;max-height:92vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--text);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;z-index:90;box-shadow:0 14px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+@media(max-width:900px){.hgrid,.money{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}nav.centre{display:none}}
+@media(max-width:640px){main{padding-bottom:104px}.grid,.grid3,.fgrid{grid-template-columns:1fr}.ctas{flex-direction:column}.cta{width:100%}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav a{text-align:center;text-decoration:none;color:var(--dim);font-size:11px;font-weight:800}.bottomnav a i{display:block;font-style:normal;font-size:20px}.bottomnav a.on{color:var(--strong)}
+.postbtn{padding:10px 16px}.logo small{font-size:10px}h1{font-size:40px}.panel,.trust{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="logo">Creator<span>Setu</span></div><nav>
-<a href="#work">Work</a><a href="#creators">Creators</a><a href="#reviews">Reviews</a><a href="#terms">Terms</a>
-</nav></header>
-<div class="wrap">
-<section class="hero">
-<div class="greet" id="greet">Welcome!</div>
-<h1>Post your promotion work. Creators make reels. Everyone earns.</h1>
-<p>Salon, restaurant, software company, gym or events. Any business can post work.</p>
-<button class="btn" onclick="show('brandForm')">Post Work</button>
-<button class="btn" onclick="show('creatorForm')">Join as Creator</button>
-<div class="carousel" id="cats"></div>
-</section>
-
-<section class="card"><h2>How it works</h2>
-<p><b>1.</b> Brand posts promotion work. Posting is free for brands and joining is free for creators.</p>
-<p><b>2.</b> Creators apply. Phone numbers stay hidden. Contact only through CreatorSetu WhatsApp.</p>
-<p><b>3.</b> Deal fixed. Brand pays 50% advance first by UPI. Creator posts the reel. Brand pays balance. Creator gets 80%, CreatorSetu keeps 20% commission.</p>
-<label>Deal amount (₹) <input id="amt" type="number" value="10000" oninput="calc()"></label>
-<p id="calc" class="muted"></p>
-<a class="btn g" href="https://wa.me/919492727646?text=Hi%20CreatorSetu%2C%20I%20want%20to%20post%20promotion%20work" target="_blank" rel="noopener">WhatsApp CreatorSetu</a>
-</section>
-
-<section class="card hide" id="brandForm"><h2>Post Your Promotion Work</h2>
-<label>Business name<input id="bBrand"></label><label>Category<select id="bCat"></select></label>
-<label>City<input id="bCity" placeholder="Hyderabad"></label><label>Budget (₹)<input id="bBudget" type="number"></label>
-<label>Work details<textarea id="bDetails" rows="3" placeholder="What reel do you want?"></textarea></label>
-<label>Your WhatsApp number (hidden from public)<input id="bPhone" type="tel"></label>
-<button class="btn p" onclick="submitForm('postCampaign',{brand:v('bBrand'),category:v('bCat'),city:v('bCity'),budget:v('bBudget'),details:v('bDetails'),phone:v('bPhone')},'Brand work')">Post My Promotion</button>
-</section>
-
-<section class="card hide" id="creatorForm"><h2>Join as Creator</h2>
-<label>Your name<input id="cName"></label><label>Instagram ID<input id="cInsta" placeholder="@yourname"></label>
-<label>Followers<input id="cFol" placeholder="10K"></label><label>Category<select id="cCat"></select></label>
-<label>City<input id="cCity" placeholder="Vijayawada"></label><label>Price per reel (₹)<input id="cPrice" type="number"></label>
-<label>Your WhatsApp number (hidden from public)<input id="cPhone" type="tel"></label>
-<button class="btn p" onclick="submitForm('joinCreator',{name:v('cName'),instagram:v('cInsta'),followers:v('cFol'),category:v('cCat'),city:v('cCity'),price:v('cPrice'),phone:v('cPhone')},'Creator join')">Join CreatorSetu</button>
-</section>
-
-<section id="work"><h2>Promotion work across India. Creators, apply!</h2>
-<label>Your city <select id="citySel" onchange="render()"></select></label><div class="grid" id="campaigns"></div></section>
-<section id="creators"><h2>Creators</h2><div class="grid" id="creatorList"></div></section>
-
-<section id="reviews" class="card"><h2>Reviews</h2><div id="reviewList"></div>
-<h3>Add your review</h3><label>Name<input id="rName"></label>
-<label>I am a <select id="rRole"><option>Creator</option><option>Brand</option></select></label>
-<label>Stars <select id="rStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-<label>Review<textarea id="rText" rows="3"></textarea></label>
-<button class="btn p" onclick="submitForm('addTestimonial',{name:v('rName'),role:v('rRole'),stars:v('rStars'),text:v('rText')},'Review')">Send Review</button>
-<p class="muted">Reviews show after CreatorSetu approves them.</p></section>
-
-<section id="terms" class="card"><h2>Terms and Conditions</h2>
-<p><b>6 month no bypass rule:</b> Brands and creators introduced through CreatorSetu must do deals through CreatorSetu for 6 months. Bypassing can remove your account and commission is still payable.</p>
-<p>Commission is 20%. Brand pays 50% advance first, balance after content is posted. Creator is paid after posting. Phone numbers stay hidden, contact only through CreatorSetu. If work is cancelled before posting, advance refund is decided fairly by CreatorSetu. Content must be original and lawful. CreatorSetu can remove any listing or account that breaks these terms.</p>
-</section>
-
-<section id="admin" class="card hide"><h2>Admin Panel</h2><div id="adminBody"></div></section>
+<header><div class="wrap hrow">
+<a class="logo" href="#top"><span class="mark">🤝</span><span><b>Creator<span>Setu</span></b><small id="logoSub">by ClickDiji · All over India</small></span></a>
+<nav class="centre"><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#terms">Terms</a></nav>
+<button class="pill purple postbtn" onclick="goForm('brand')"><span id="postBtn">Post Work</span></button>
+</div></header>
+<main id="top"><div class="wrap">
+<div class="hero"><div class="blob"></div><div class="hgrid">
+<div class="rise">
+<div class="greet"><i id="greetIcon">🌅</i><span id="greet">Good morning!</span></div>
+<span class="badge">✦ All over India · Local creators · Local brands</span>
+<h1>Post your promotion work.<br>Creators make reels.<br><span>Everyone earns.</span></h1>
+<p class="lead">Salon, restaurant, software company, gym or events — any business can post work free. Telugu creators near you apply, make the reel, and get paid safely through CreatorSetu.</p>
+<div class="cityrow"><span class="citypill">📍 Your city <select id="citySel" onchange="setCity(this.value)"></select></span>
+<button class="pill white" onclick="useLocation()">◎ Use my location</button></div>
+<p class="helper">Your city creators and local brands come on top. Change city anytime.</p>
+<div class="ctas"><button class="pill purple cta" onclick="goForm('brand')">🏪 I am a Brand — Post</button>
+<button class="pill white cta" onclick="goForm('creator')">🎬 I am a Creator — Find Work</button></div>
+<div class="stats"><div class="stat"><b id="stWork">0</b><span>Promotion works open</span></div>
+<div class="stat"><b id="stCreators">0</b><span>Creators joined</span></div>
+<div class="stat"><b id="stApps">0</b><span>Applications</span></div></div>
 </div>
-<footer>CreatorSetu · WhatsApp <a href="https://wa.me/919492727646">+91 94927 27646</a> · <a href="#terms">Terms</a></footer>
+<div class="rise">
+<div class="car" id="car"></div>
+<div class="chips" id="heroChips"></div>
+<div class="deal"><small>ONE SIMPLE DEAL</small><div class="dealrow">
+<div><span>Brand pays</span><b>₹10,000</b></div><div><span>Creator gets 80%</span><b class="p">₹8,000</b></div><div><span>CreatorSetu 20%</span><b>₹2,000</b></div>
+</div></div>
+</div></div></div>
+</div>
+<div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+<div class="wrap">
+
+<section><div class="panel money"><div>
+<h2>See the money clearly</h2><p class="sub">Move the slider. No hidden charges. CreatorSetu keeps 20% commission, creator gets 80%.</p>
+<div class="bigamt" id="amtLabel">₹10,000</div>
+<input type="range" id="amt" min="2000" max="50000" step="500" value="10000" oninput="calc()">
+<p class="helper">₹2,000 &nbsp;·&nbsp; up to ₹50,000 per deal</p></div>
+<div id="moneyRows"></div></div></section>
+
+<section><div class="center"><h2>How it works — in plain words</h2>
+<div class="tabs"><button id="tabBrand" class="on" onclick="howTab('brand')">For Brands</button><button id="tabCreator" onclick="howTab('creator')">For Creators</button></div></div>
+<div class="grid" id="howGrid"></div></section>
+
+<section id="work"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+<div><h2>Promotion work across India — creators, apply!</h2><p class="sub">Your city work comes first. Phone numbers stay hidden.</p></div>
+<button class="pill purple" onclick="goForm('brand')">Post Your Promotion</button></div>
+<input class="search" id="search" placeholder="🔎 Search salon, restaurant, city…" oninput="render()">
+<div class="chips" id="workChips"></div><div class="grid3" id="campaigns"></div></section>
+
+<section id="creators"><div class="band">
+<div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;padding-top:26px">
+<div><h2>Creators ready for work</h2><p class="sub">Book safely through CreatorSetu. Numbers stay private.</p></div>
+<button class="pill white" onclick="goForm('creator')">Join as Creator — Free</button></div>
+<div class="chips" id="creatorChips"></div><div class="grid3" id="creatorList"></div></div></section>
+
+<section id="start"><div class="center"><h2>Start here — it is free</h2>
+<div class="tabs"><button id="formBrand" class="on" onclick="formTab('brand')">I am a Brand</button><button id="formCreator" onclick="formTab('creator')">I am a Creator</button></div></div>
+<div class="panel formwrap" id="brandForm"><h3 class="fd">Post Your Promotion</h3>
+<div class="fgrid"><label>Business name<input class="finput" id="bBrand" placeholder="e.g. Glow Salon"></label>
+<label>Category<select class="finput" id="bCat"></select></label>
+<label>City<input class="finput" id="bCity" placeholder="Hyderabad"></label>
+<label>Budget (₹)<input class="finput" id="bBudget" type="number" placeholder="10000"></label></div>
+<label>Work details<textarea class="finput" id="bDetails" rows="3" placeholder="What reel do you want?"></textarea></label>
+<label>Your WhatsApp number (private, never shown)<input class="finput" id="bPhone" type="tel" placeholder="98XXXXXXXX"></label>
+<button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('postCampaign',{brand:v('bBrand'),category:v('bCat'),city:v('bCity'),budget:v('bBudget'),details:v('bDetails'),phone:v('bPhone')},'Brand work')">Post My Promotion</button>
+<p class="helper center">🔒 Your number is private. Contact only through CreatorSetu WhatsApp.</p></div>
+
+<div class="panel formwrap hide" id="creatorForm"><h3 class="fd">Join as Creator — Free</h3>
+<div class="fgrid"><label>Your name<input class="finput" id="cName"></label>
+<label>Instagram ID<input class="finput" id="cInsta" placeholder="@yourname"></label>
+<label>Followers<input class="finput" id="cFol" placeholder="10K"></label>
+<label>Category<select class="finput" id="cCat"></select></label>
+<label>City<input class="finput" id="cCity" placeholder="Vijayawada"></label>
+<label>Price per reel (₹)<input class="finput" id="cPrice" type="number" placeholder="5000"></label></div>
+<label>Your WhatsApp number (private, never shown)<input class="finput" id="cPhone" type="tel" placeholder="98XXXXXXXX"></label>
+<button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('joinCreator',{name:v('cName'),instagram:v('cInsta'),followers:v('cFol'),category:v('cCat'),city:v('cCity'),price:v('cPrice'),phone:v('cPhone')},'Creator join')">Join CreatorSetu</button>
+<p class="helper center">🔒 Your number is private. Brands book you through CreatorSetu.</p></div></section>
+
+<section><div class="trust"><h2>Safe payment rules — for both sides</h2>
+<p class="sub">Money moves through CreatorSetu, so brand and creator both stay safe.</p>
+<div class="grid" style="margin-top:20px">
+<div class="glass"><div class="icon">💰</div><h3>50% advance first</h3><p>Brand pays half before work starts, by UPI to CreatorSetu.</p></div>
+<div class="glass"><div class="icon">🎬</div><h3>Reel posted</h3><p>Creator makes and posts the reel, sends the link.</p></div>
+<div class="glass"><div class="icon">✅</div><h3>Balance paid</h3><p>Brand pays the balance. Creator gets 80% of the deal.</p></div>
+<div class="glass"><div class="icon">🤝</div><h3>20% commission</h3><p>CreatorSetu keeps 20% for bringing and managing the deal.</p></div></div>
+<div class="glass" style="margin-top:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center">
+<p style="margin:0"><b>🔒 Phone numbers stay hidden.</b> Brands and creators introduced here must deal through CreatorSetu for 6 months.</p>
+<a class="pill white" href="#terms">Read in Terms</a></div></div></section>
+
+<section id="reviews"><div class="teaser"><div class="stars">★★★★★</div>
+<h2>What brands &amp; creators say</h2><p class="sub">Real reviews only. Every review shows after CreatorSetu approves it.</p>
+<div id="reviewList" style="text-align:left;max-width:44rem;margin:18px auto"></div>
+<button class="pill purple" onclick="document.getElementById('reviewForm').classList.toggle('hide')">Open Testimonials Page</button>
+<div id="reviewForm" class="hide" style="text-align:left;max-width:34rem;margin:22px auto 0">
+<label>Name<input class="finput" id="rName"></label>
+<label>I am a<select class="finput" id="rRole"><option>Creator</option><option>Brand</option></select></label>
+<label>Stars<select class="finput" id="rStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Your review<textarea class="finput" id="rText" rows="3"></textarea></label>
+<button class="pill purple" style="width:100%;justify-content:center" onclick="submitForm('addTestimonial',{name:v('rName'),role:v('rRole'),stars:v('rStars'),text:v('rText')},'Review')">Send Review</button></div>
+</div></section>
+
+<section id="terms"><h2>Terms and Conditions</h2><div class="panel">
+<p><b>1. How deals work.</b> Brands post promotion work, creators apply, and CreatorSetu fixes the deal between both sides.</p>
+<p><b>2. Commission.</b> CreatorSetu keeps 20% commission. Creator gets 80% of the deal amount.</p>
+<p><b>3. Payment.</b> Brand pays 50% advance first by UPI. After the content is posted, brand pays the balance and the creator is paid.</p>
+<p><b>4. Phone numbers hidden.</b> Contact happens only through CreatorSetu WhatsApp +91 94927 27646.</p>
+<p><b>5. 6-month no-bypass rule.</b> Brands and creators introduced through CreatorSetu must do deals through CreatorSetu for 6 months. Bypassing can remove your account and commission is still payable.</p>
+<p><b>6. Cancellation.</b> If work is cancelled before posting, advance refund is decided fairly by CreatorSetu.</p>
+<p><b>7. Content rules.</b> Content must be original and lawful. CreatorSetu can remove any listing or account that breaks these terms.</p>
+</div></section>
+
+<section><div style="max-width:48rem;margin:auto"><h2 class="center">Common questions</h2><div id="faqs"></div>
+<a class="pill green" style="width:100%;justify-content:center;padding:17px;margin-top:14px" href="https://wa.me/919492727646?text=Hi%20CreatorSetu" target="_blank" rel="noopener">💬 WhatsApp CreatorSetu · +91 94927 27646</a></div></section>
+
+<section id="admin" class="hide"><div class="panel"><h2>Admin Panel</h2><div id="adminBody"></div></div></section>
+</div></main>
+
+<footer><span class="mark" style="margin:auto">🤝</span>
+<p class="fd" style="font-size:20px;color:var(--text)"><b>Creator<span style="color:var(--accent)">Setu</span></b></p>
+<p>The bridge between local brands and creators, all over India. A ClickDiji venture.</p>
+<p><a href="#work">Brand Work</a><a href="#creators">Creators</a><a href="#reviews">Testimonials</a><a href="#terms">Terms &amp; Conditions</a><a href="#start">Join Free</a><a href="mailto:hello@clickdiji.com">hello@clickdiji.com</a></p></footer>
+
+<nav class="bottomnav">
+<a href="#work" class="on"><i>💼</i>Work</a><a href="#creators"><i>👥</i>Creators</a><a href="#start"><i>✨</i>Join Free</a><a href="#reviews"><i>⭐</i>Reviews</a><a href="#terms"><i>📜</i>Terms</a>
+</nav>
+<div id="modal"></div>
 <script>
-const API='/api/creatorsetu', WA='919492727646';
+const API='/api/creatorsetu',WA='919492727646';
 const CATS=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Other'];
-const CITIES=['Hyderabad','Vijayawada','Visakhapatnam','Guntur','Warangal','Bengaluru','Chennai','Mumbai','Delhi','Pune','Kolkata','Ahmedabad','Kochi','Coimbatore','All India'];
-let DB={creators:[],campaigns:[],testimonials:[],pinSet:false}, cat='';
+const CCATS=['Comedy','Food','Beauty','Fashion','Travel','Business','Lifestyle','Dance','Tech','Other'];
+const CITIES=['All India','Hyderabad','Vijayawada','Visakhapatnam','Guntur','Warangal','Nellore','Tirupati','Rajahmundry','Kakinada','Karimnagar','Khammam','Nizamabad','Bengaluru','Chennai','Mumbai','Delhi','Pune','Kolkata','Ahmedabad','Kochi','Coimbatore','Madurai','Mysuru','Jaipur','Lucknow','Indore','Bhopal','Nagpur','Surat','Vadodara','Patna','Bhubaneswar','Guwahati','Chandigarh','Thiruvananthapuram','Kozhikode','Salem','Trichy','Hubballi','Mangaluru','Goa','Dehradun','Raipur','Ranchi','Amritsar','Ludhiana','Agra','Varanasi','Meerut','Rajkot'];
+const SLIDES=[['💇‍♀️','Salon','Salon reels that bring bookings','s1'],['🍽️','Restaurant','Food reels that fill tables','s2'],['💻','Software','Software company promotions that get downloads','s3'],['🎉','Events','Event promotions that get enquiries','s4']];
+let DB={creators:[],campaigns:[],testimonials:[],pinSet:false,applications:0},cat='',ccat='',slide=0,timer;
 const v=id=>document.getElementById(id).value.trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(id){document.getElementById(id).classList.toggle('hide');document.getElementById(id).scrollIntoView({behavior:'smooth'})}
-function calc(){const a=+v('amt')||0;document.getElementById('calc').textContent=`Advance first: ₹${a/2} · Creator gets: ₹${a*.8} · CreatorSetu commission (20%): ₹${a*.2}`}
-function greet(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const city=localStorage.getItem('csCity')||'India';document.getElementById('greet').textContent=`${g}, ${city}! Telugu creators · local brands · all over India`}
+const inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}
+function greet(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+document.getElementById('greetIcon').textContent=h<12?'🌅':h<17?'☀️':'🌇';
+const city=localStorage.getItem('csCity');document.getElementById('greet').textContent=g+'!'+(city&&city!=='All India'?' '+city:'');
+document.getElementById('logoSub').textContent='by ClickDiji · '+(city&&city!=='All India'?city:'All over India')}
+function setCity(c){localStorage.setItem('csCity',c);greet();render()}
+function useLocation(){if(!navigator.geolocation)return toast('Location not available. Pick your city.');
+navigator.geolocation.getCurrentPosition(async p=>{try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&localityLanguage=en`);const j=await r.json();
+const city=CITIES.find(c=>c.toLowerCase()===(j.city||j.locality||'').toLowerCase())||'All India';
+document.getElementById('citySel').value=city;setCity(city);toast('City set: '+city)}catch(e){toast('Pick your city from the list')}},
+()=>toast('Location permission off. Pick your city.'))}
+function buildCar(){document.getElementById('car').innerHTML=SLIDES.map((s,i)=>`<div class="slide ${s[3]} ${i===slide?'on':''}"><div class="emo">${s[0]}</div><h3>${s[1]}</h3><p>Creator reels for your business</p></div>`).join('')
++`<button class="arrow" style="left:14px" onclick="moveSlide(-1)">‹</button><button class="arrow" style="right:14px" onclick="moveSlide(1)">›</button>
+<div class="cap">${SLIDES[slide][2]} →</div><div class="dots">${SLIDES.map((_,i)=>`<i class="${i===slide?'on':''}"></i>`).join('')}</div>`;
+document.getElementById('heroChips').innerHTML=SLIDES.map((s,i)=>`<button class="chip ${i===slide?'on':''}" onclick="slide=${i};buildCar();autoCar()">${s[1]}</button>`).join('')}
+function moveSlide(d){slide=(slide+d+4)%4;buildCar();autoCar()}
+function autoCar(){clearInterval(timer);timer=setInterval(()=>{slide=(slide+1)%4;buildCar()},4000)}
+let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const el=document.getElementById('car');if(!el.contains(e.target))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)moveSlide(d<0?1:-1)},{passive:true});
+function calc(){const a=+document.getElementById('amt').value;document.getElementById('amtLabel').textContent=inr(a);
+document.getElementById('moneyRows').innerHTML=[['Brand pays total',a,'a'],['Creator gets 80%',a*.8,'b'],['CreatorSetu commission 20%',a*.2,'a'],['Advance first 50%',a/2,'b']]
+.map(r=>`<div class="mrow ${r[2]}"><span>${r[0]}</span><b>${inr(r[1])}</b></div>`).join('')
++`<p class="helper">Example: ${inr(a)} deal = creator ${inr(a*.8)}, CreatorSetu ${inr(a*.2)}.</p>`}
+const HOW={brand:[['📝','Post your work','Tell us your business, city and budget. Posting is free.'],['👥','Creators apply','Local Telugu creators apply. Numbers stay hidden.'],['💰','Pay 50% advance','Deal fixed, pay half by UPI to CreatorSetu.'],['🎬','Reel goes live','Creator posts, you pay balance. Everyone earns.']],
+creator:[['✨','Join free','Add your Instagram, city, category and price.'],['💼','Apply for work','See brand work in your city and apply in one tap.'],['🎬','Make the reel','Deal fixed with 50% advance safety. Post the reel.'],['💸','Get paid 80%','Balance comes, you get 80% of the deal.']]};
+function howTab(t){document.getElementById('tabBrand').classList.toggle('on',t==='brand');document.getElementById('tabCreator').classList.toggle('on',t==='creator');
+document.getElementById('howGrid').innerHTML=HOW[t].map((s,i)=>`<div class="card"><div class="icon">${s[0]}</div><span class="tag">Step ${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
+function formTab(t){document.getElementById('formBrand').classList.toggle('on',t==='brand');document.getElementById('formCreator').classList.toggle('on',t==='creator');
+document.getElementById('brandForm').classList.toggle('hide',t!=='brand');document.getElementById('creatorForm').classList.toggle('hide',t!=='creator')}
+function goForm(t){formTab(t);document.getElementById('start').scrollIntoView({behavior:'smooth'})}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
 async function submitForm(action,data,label){
-  try{await api({action,...data});alert(label+' received. CreatorSetu will contact you on WhatsApp.');load()}
-  catch(e){ // never lose an application: WhatsApp fallback to Srinivas
-    const msg=encodeURIComponent('Hi CreatorSetu, '+label+': '+Object.entries(data).map(([k,val])=>k+': '+val).join(', '));
-    if(confirm('Sending by WhatsApp instead. Continue?'))location.href=`https://wa.me/${WA}?text=${msg}`;
-  }}
-function applyTo(id,brand){const name=prompt('Your name');if(!name)return;const phone=prompt('Your WhatsApp number (hidden)');if(!phone)return;
-  submitForm('apply',{campaignId:id,name,phone,instagram:prompt('Instagram ID')||'',price:prompt('Your price (₹)')||''},'Apply for '+brand)}
-function render(){
-  const city=v('citySel');localStorage.setItem('csCity',city);greet();
-  const sort=a=>[...a].sort((x,y)=>(y.city===city)-(x.city===city));
-  const camps=sort(DB.campaigns.filter(c=>!cat||c.category===cat));
-  document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span> ${c.city===city?'<span class="badge">In '+esc(city)+'</span>':''}<h3>${esc(c.brand)}</h3><p class="muted">${esc(c.city)} · Budget ₹${esc(c.budget)}</p><p>${esc(c.details)}</p><button class="btn p" onclick="applyTo('${c.id}','${esc(c.brand)}')">Apply</button></div>`).join(''):'<div class="card">No work posted yet. Salon, restaurant, software company, gym or events. Any business can post work.</div>';
-  const crs=sort(DB.creators.filter(c=>!cat||c.category===cat));
-  document.getElementById('creatorList').innerHTML=crs.length?crs.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span><h3>${esc(c.name)}</h3><p class="muted">${esc(c.instagram)} · ${esc(c.followers)} followers · ${esc(c.city)}</p><p>₹${esc(c.price)} per reel</p></div>`).join(''):'<div class="card">Creators joining soon. Join as Creator and show here.</div>';
-  document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testimonials.map(t=>`<p><span class="stars">${'★'.repeat(t.stars)}</span> <b>${esc(t.name)}</b> (${esc(t.role)})<br>${esc(t.text)}</p>`).join(''):'<p class="muted">No reviews yet.</p>';
-}
-async function load(){try{DB=await (await fetch(API)).json()}catch(e){}render();if(location.hash==='#admin')adminView()}
-// ---- Admin (separate #admin link only, no public button) ----
+if(Object.values(data).some(x=>x===''))return toast('Please fill all details');
+try{await api({action,...data});toast(label+' received! CreatorSetu will contact you on WhatsApp.');load()}
+catch(e){const msg=encodeURIComponent('Hi CreatorSetu, '+label+': '+Object.entries(data).filter(([k])=>k!=='phone').map(([k,val])=>k+': '+val).join(', '));
+if(confirm('Storage is connecting. Send this by WhatsApp instead so nothing is lost?'))location.href=`https://wa.me/${WA}?text=${msg}`}}
+function applySheet(id,brand){document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">
+<h2>Apply for ${esc(brand)}</h2><p class="sub">Your number stays hidden. CreatorSetu will contact you.</p>
+<label>Your name<input class="finput" id="aName"></label><label>Instagram ID<input class="finput" id="aInsta" placeholder="@yourname"></label>
+<label>Your price (₹)<input class="finput" id="aPrice" type="number"></label>
+<label>WhatsApp number (private)<input class="finput" id="aPhone" type="tel"></label>
+<button class="pill purple" style="width:100%;justify-content:center;padding:16px" onclick="submitForm('apply',{campaignId:'${id}',name:v('aName'),instagram:v('aInsta'),price:v('aPrice'),phone:v('aPhone')},'Apply for ${esc(brand)}');closeModal()">Send Application</button>
+<button class="pill white" style="width:100%;justify-content:center;margin-top:10px" onclick="closeModal()">Cancel</button></div></div>`}
+function closeModal(){document.getElementById('modal').innerHTML=''}
+function chips(id,list,cur,fn){document.getElementById(id).innerHTML=['',...list].map(c=>`<button class="chip ${cur===c?'on':''}" onclick="${fn}('${c}')">${c||'All'}</button>`).join('')}
+function setCat(c){cat=c;render()}function setCcat(c){ccat=c;render()}
+function render(){const city=localStorage.getItem('csCity')||'All India',q=(document.getElementById('search').value||'').toLowerCase();
+chips('workChips',CATS,cat,'setCat');chips('creatorChips',CCATS,ccat,'setCcat');
+const sort=a=>[...a].sort((x,y)=>(y.city===city)-(x.city===city));
+const camps=sort(DB.campaigns.filter(c=>(!cat||c.category===cat)&&JSON.stringify(c).toLowerCase().includes(q)));
+document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div class="card"><span class="tag">${esc(c.category)}</span>${c.city===city?`<span class="tag">📍 In ${esc(city)}</span>`:''}
+<h3 style="margin-top:10px">${esc(c.brand)}</h3><p>${esc(c.city)} · Budget <b>${inr(c.budget)}</b></p><p>${esc(c.details)}</p>
+<button class="pill purple" onclick="applySheet('${c.id}','${esc(c.brand).replace(/'/g,'')}')">Apply</button></div>`).join('')
+:`<div class="empty" style="grid-column:1/-1"><div class="emo">🏪</div><h3>Your promotion will show here first</h3><p class="sub">No work posted yet. Salon, restaurant, software company, gym or events — post your work.</p><button class="pill purple" onclick="goForm('brand')">Post Work</button></div>`;
+const crs=sort(DB.creators.filter(c=>!ccat||c.category===ccat));
+document.getElementById('creatorList').innerHTML=crs.length?crs.map(c=>`<div class="card"><div class="avatar">${esc((c.name||'C').slice(0,2).toUpperCase())}</div>
+<h3 style="margin-top:12px">${esc(c.name)}</h3><p class="handle">${esc(c.instagram)}</p><span class="tag">${esc(c.category)}</span><span class="tag">📍 ${esc(c.city)}</span>
+<div class="kv"><div><span>Followers</span><b>${esc(c.followers)}</b></div><div><span>Per reel</span><b>${inr(c.price)}</b></div></div>
+<a class="pill green" style="width:100%;justify-content:center" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi CreatorSetu, I want to book creator '+c.name)}" target="_blank" rel="noopener">Book via CreatorSetu</a></div>`).join('')
+:`<div class="empty" style="grid-column:1/-1"><div class="emo">🎬</div><h3>First creators will show here</h3><p class="sub">Join as Creator and your card shows here for brands.</p><button class="pill purple" onclick="goForm('creator')">Join as Creator — Free</button></div>`;
+document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testimonials.map(t=>`<div class="card" style="margin:10px 0"><span class="stars" style="font-size:17px">${'★'.repeat(t.stars)}</span><p><b>${esc(t.name)}</b> · ${esc(t.role)}</p><p>${esc(t.text)}</p></div>`).join('')
+:'<p class="sub center">No reviews yet. First review can be yours.</p>';
+document.getElementById('stWork').textContent=DB.campaigns.length;document.getElementById('stCreators').textContent=DB.creators.length;
+document.getElementById('stApps').textContent=DB.applications||0}
+async function load(){try{const r=await fetch(API);if(r.ok)DB=await r.json()}catch(e){}render();if(location.hash==='#admin')adminView()}
+// Admin: private #admin link only, no public button
 let token=localStorage.getItem('csAdmin')||'';
-async function adminView(){document.getElementById('admin').classList.remove('hide');
-  const el=document.getElementById('adminBody');
-  if(!token){el.innerHTML=`<p>${DB.pinSet?'Enter your PIN':'First time: set your 4 to 6 digit PIN'}</p><label>PIN<input id="pin" type="password" inputmode="numeric"></label><button class="btn p" onclick="adminLogin()">Open Admin Panel</button>`;return}
-  try{const d=await api({action:'adminData',token});
-    const steps=['Applied','Selected','Advance paid','Content posted','Completed'];
-    el.innerHTML=`<h3>Deal Room</h3>`+(d.applications.map(a=>`<div class="card"><b>${esc(a.name)}</b> ${esc(a.instagram)} · ${esc(a.phone)} · ₹${esc(a.price)}<br><select onchange="setStep('${a.id}',this.value)">${steps.map(s=>`<option ${s===a.step?'selected':''}>${s}</option>`).join('')}</select> Commission (20%): ₹${Math.round((+a.price||0)*.2)}</div>`).join('')||'<p>No applications yet.</p>')
-    +`<h3>Reviews waiting</h3>`+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'★'.repeat(t.stars)}<p>${esc(t.text)}</p><button class="btn p" onclick="reviewT('${t.id}',true)">Approve</button><button class="btn" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p>None.</p>')
-    +`<h3>Creators (${d.creators.length}) · Brands work (${d.campaigns.length})</h3>`
-    +d.creators.map(c=>`<p>${esc(c.name)} · ${esc(c.city)} · ${esc(c.phone)} <button onclick="delItem('${c.id}')">Delete</button></p>`).join('')
-    +d.campaigns.map(c=>`<p>${esc(c.brand)} · ${esc(c.city)} · ${esc(c.phone)} <button onclick="delItem('${c.id}')">Delete</button></p>`).join('')
-    +`<button class="btn" onclick="localStorage.removeItem('csAdmin');location.reload()">Logout</button>`;
-  }catch(e){token='';localStorage.removeItem('csAdmin');adminView()}}
-async function adminLogin(){try{const r=await api({action:DB.pinSet?'adminLogin':'adminSetup',pin:v('pin')});token=r.token;localStorage.setItem('csAdmin',token);adminView()}catch(e){alert('Wrong PIN or setup needed: '+e.message)}}
-async function setStep(id,step){await api({action:'setStep',token,id,step});adminView()}
+async function adminView(){const sec=document.getElementById('admin');sec.classList.remove('hide');sec.scrollIntoView();
+const el=document.getElementById('adminBody');
+if(!token){el.innerHTML=`<p class="sub">${DB.pinSet?'Enter your PIN':'First time: set your 4 to 6 digit PIN'}</p>
+<label>PIN<input class="finput" id="pin" type="password" inputmode="numeric" style="max-width:260px"></label>
+<button class="pill purple" onclick="adminLogin()">Open Admin Panel</button>`;return}
+try{const d=await api({action:'adminData',token});const steps=['Applied','Selected','Advance paid','Content posted','Completed'];
+el.innerHTML='<h3 class="fd">Deal Room</h3>'+(d.applications.map(a=>`<div class="card" style="margin:10px 0"><b>${esc(a.name)}</b> ${esc(a.instagram)} · ${esc(a.phone)} · ${inr(a.price)} · Commission 20%: ${inr((+a.price||0)*.2)}<br>
+<select class="finput" style="max-width:260px" onchange="setStep('${a.id}',this.value)">${steps.map(s=>`<option ${s===a.step?'selected':''}>${s}</option>`).join('')}</select>
+<a class="pill green" href="https://wa.me/91${esc(String(a.phone).replace(/\D/g,'').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a></div>`).join('')||'<p class="sub">No applications yet.</p>')
++'<h3 class="fd">Reviews waiting</h3>'+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card" style="margin:10px 0"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'★'.repeat(t.stars)}<p>${esc(t.text)}</p>
+<button class="pill purple" onclick="reviewT('${t.id}',true)">Approve</button> <button class="pill white" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p class="sub">None.</p>')
++`<h3 class="fd">Creators (${d.creators.length}) · Brand work (${d.campaigns.length})</h3>`
++d.creators.map(c=>`<p>${esc(c.name)} · ${esc(c.city)} · ${esc(c.phone)} <button class="chip" onclick="delItem('${c.id}')">Delete</button></p>`).join('')
++d.campaigns.map(c=>`<p>${esc(c.brand)} · ${esc(c.city)} · ${esc(c.phone)} <button class="chip" onclick="delItem('${c.id}')">Delete</button></p>`).join('')
++'<button class="pill white" onclick="localStorage.removeItem(\'csAdmin\');location.hash=\'\';location.reload()">Logout</button>';
+}catch(e){token='';localStorage.removeItem('csAdmin');adminView()}}
+async function adminLogin(){try{const r=await api({action:DB.pinSet?'adminLogin':'adminSetup',pin:v('pin')});token=r.token;localStorage.setItem('csAdmin',token);adminView()}catch(e){toast('Wrong PIN or storage connecting: '+e.message)}}
+async function setStep(id,step){await api({action:'setStep',token,id,step});toast('Deal step updated');adminView()}
 async function reviewT(id,approve){await api({action:'reviewTestimonial',token,id,approve});adminView()}
 async function delItem(id){if(confirm('Delete this?')){await api({action:'deleteItem',token,id});adminView()}}
 // init
-for(const id of['bCat','cCat'])document.getElementById(id).innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('bCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('cCat').innerHTML=CCATS.map(c=>`<option>${c}</option>`).join('');
 document.getElementById('citySel').innerHTML=CITIES.map(c=>`<option>${c}</option>`).join('');
-document.getElementById('citySel').value=localStorage.getItem('csCity')||'Hyderabad';
-document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="chip" onclick="cat=cat==='${c}'?'':'${c}';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===cat));render()">${c}</button>`).join('');
-calc();load();addEventListener('hashchange',()=>{if(location.hash==='#admin')adminView()});
+document.getElementById('citySel').value=localStorage.getItem('csCity')||'All India';
+if(innerWidth<640)document.getElementById('postBtn').textContent='Post Free';
+const MQ=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Reels','Stories','Shop Visits','UGC Videos','Local Brands'];
+document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span>✦ ${m}</span>`).join('');
+document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post free and creators join free. CreatorSetu earns 20% commission only when a deal happens.'],
+['How does payment work?','Brand pays 50% advance by UPI to CreatorSetu. Creator posts the reel. Brand pays balance. Creator gets 80%.'],
+['Will my phone number show?','No. Numbers stay hidden. All contact is through CreatorSetu WhatsApp.'],
+['Which cities?','All over India. Your city creators and local brands come on top.'],
+['Can brand and creator deal directly later?','For 6 months after introduction, deals must go through CreatorSetu. This is in the Terms.'],
+['I am a small shop. Can I post?','Yes. Salon, restaurant, gym, software company, events, any business can post work.'],
+['How do I start?','Brand: tap Post Work. Creator: tap Join as Creator. Or WhatsApp +91 94927 27646.']]
+.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+greet();buildCar();autoCar();calc();howTab('brand');load();
+addEventListener('hashchange',()=>{if(location.hash==='#admin')adminView()});
 </script></body></html>
