@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreatorSetu | Brands and Creators, All Over India</title>
+<meta name="description" content="CreatorSetu connects local brands with Telugu creators across India. Brands post promotion work, creators make reels, everyone earns.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#faf7ff;color:#1c1033}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e7ddff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logo{font-weight:800;font-size:22px;color:#580adc}.logo span{color:#1c1033}
+nav a{margin-left:14px;color:#1c1033;text-decoration:none;font-weight:600;font-size:14px}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#4201c8,#7b2ff7);color:#fff;border-radius:20px;padding:28px 20px;text-align:center}
+.hero h1{margin:8px 0;font-size:clamp(24px,5vw,40px);line-height:1.2}
+.greet{font-weight:700;opacity:.95}.btn{display:inline-block;background:#fff;color:#4201c8;border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;margin:6px;text-decoration:none}
+.btn.p{background:#580adc;color:#fff}.btn.g{background:#25d366;color:#fff}
+.card{background:#fff;border:1px solid #e7ddff;border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d9ccff;border-radius:10px;margin:6px 0 12px;font-size:16px}
+label{font-weight:700;font-size:14px}.muted{color:#665a85;font-size:14px}.badge{background:#efe7ff;color:#4201c8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.carousel{display:flex;gap:10px;overflow-x:auto;padding:10px 0}.chip{flex:0 0 auto;background:#fff;border:2px solid #e7ddff;border-radius:14px;padding:16px;font-weight:800;cursor:pointer}
+.chip.on{border-color:#580adc;color:#580adc}
+footer{text-align:center;padding:24px;color:#665a85}footer a{color:#580adc}
+.hide{display:none}.stars{color:#f5a623;font-size:18px}
+@media(max-width:640px){nav a{margin-left:8px;font-size:13px}.hero{padding:22px 14px}}
+</style></head><body>
+<header><div class="logo">Creator<span>Setu</span></div><nav>
+<a href="#work">Work</a><a href="#creators">Creators</a><a href="#reviews">Reviews</a><a href="#terms">Terms</a>
+</nav></header>
+<div class="wrap">
+<section class="hero">
+<div class="greet" id="greet">Welcome!</div>
+<h1>Post your promotion work. Creators make reels. Everyone earns.</h1>
+<p>Salon, restaurant, software company, gym or events. Any business can post work.</p>
+<button class="btn" onclick="show('brandForm')">Post Work</button>
+<button class="btn" onclick="show('creatorForm')">Join as Creator</button>
+<div class="carousel" id="cats"></div>
+</section>
+
+<section class="card"><h2>How it works</h2>
+<p><b>1.</b> Brand posts promotion work. Posting is free for brands and joining is free for creators.</p>
+<p><b>2.</b> Creators apply. Phone numbers stay hidden. Contact only through CreatorSetu WhatsApp.</p>
+<p><b>3.</b> Deal fixed. Brand pays 50% advance first by UPI. Creator posts the reel. Brand pays balance. Creator gets 80%, CreatorSetu keeps 20% commission.</p>
+<label>Deal amount (₹) <input id="amt" type="number" value="10000" oninput="calc()"></label>
+<p id="calc" class="muted"></p>
+<a class="btn g" href="https://wa.me/919492727646?text=Hi%20CreatorSetu%2C%20I%20want%20to%20post%20promotion%20work" target="_blank" rel="noopener">WhatsApp CreatorSetu</a>
+</section>
+
+<section class="card hide" id="brandForm"><h2>Post Your Promotion Work</h2>
+<label>Business name<input id="bBrand"></label><label>Category<select id="bCat"></select></label>
+<label>City<input id="bCity" placeholder="Hyderabad"></label><label>Budget (₹)<input id="bBudget" type="number"></label>
+<label>Work details<textarea id="bDetails" rows="3" placeholder="What reel do you want?"></textarea></label>
+<label>Your WhatsApp number (hidden from public)<input id="bPhone" type="tel"></label>
+<button class="btn p" onclick="submitForm('postCampaign',{brand:v('bBrand'),category:v('bCat'),city:v('bCity'),budget:v('bBudget'),details:v('bDetails'),phone:v('bPhone')},'Brand work')">Post My Promotion</button>
+</section>
+
+<section class="card hide" id="creatorForm"><h2>Join as Creator</h2>
+<label>Your name<input id="cName"></label><label>Instagram ID<input id="cInsta" placeholder="@yourname"></label>
+<label>Followers<input id="cFol" placeholder="10K"></label><label>Category<select id="cCat"></select></label>
+<label>City<input id="cCity" placeholder="Vijayawada"></label><label>Price per reel (₹)<input id="cPrice" type="number"></label>
+<label>Your WhatsApp number (hidden from public)<input id="cPhone" type="tel"></label>
+<button class="btn p" onclick="submitForm('joinCreator',{name:v('cName'),instagram:v('cInsta'),followers:v('cFol'),category:v('cCat'),city:v('cCity'),price:v('cPrice'),phone:v('cPhone')},'Creator join')">Join CreatorSetu</button>
+</section>
+
+<section id="work"><h2>Promotion work across India. Creators, apply!</h2>
+<label>Your city <select id="citySel" onchange="render()"></select></label><div class="grid" id="campaigns"></div></section>
+<section id="creators"><h2>Creators</h2><div class="grid" id="creatorList"></div></section>
+
+<section id="reviews" class="card"><h2>Reviews</h2><div id="reviewList"></div>
+<h3>Add your review</h3><label>Name<input id="rName"></label>
+<label>I am a <select id="rRole"><option>Creator</option><option>Brand</option></select></label>
+<label>Stars <select id="rStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+<label>Review<textarea id="rText" rows="3"></textarea></label>
+<button class="btn p" onclick="submitForm('addTestimonial',{name:v('rName'),role:v('rRole'),stars:v('rStars'),text:v('rText')},'Review')">Send Review</button>
+<p class="muted">Reviews show after CreatorSetu approves them.</p></section>
+
+<section id="terms" class="card"><h2>Terms and Conditions</h2>
+<p><b>6 month no bypass rule:</b> Brands and creators introduced through CreatorSetu must do deals through CreatorSetu for 6 months. Bypassing can remove your account and commission is still payable.</p>
+<p>Commission is 20%. Brand pays 50% advance first, balance after content is posted. Creator is paid after posting. Phone numbers stay hidden, contact only through CreatorSetu. If work is cancelled before posting, advance refund is decided fairly by CreatorSetu. Content must be original and lawful. CreatorSetu can remove any listing or account that breaks these terms.</p>
+</section>
+
+<section id="admin" class="card hide"><h2>Admin Panel</h2><div id="adminBody"></div></section>
+</div>
+<footer>CreatorSetu · WhatsApp <a href="https://wa.me/919492727646">+91 94927 27646</a> · <a href="#terms">Terms</a></footer>
+<script>
+const API='/api/creatorsetu', WA='919492727646';
+const CATS=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Other'];
+const CITIES=['Hyderabad','Vijayawada','Visakhapatnam','Guntur','Warangal','Bengaluru','Chennai','Mumbai','Delhi','Pune','Kolkata','Ahmedabad','Kochi','Coimbatore','All India'];
+let DB={creators:[],campaigns:[],testimonials:[],pinSet:false}, cat='';
+const v=id=>document.getElementById(id).value.trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){document.getElementById(id).classList.toggle('hide');document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function calc(){const a=+v('amt')||0;document.getElementById('calc').textContent=`Advance first: ₹${a/2} · Creator gets: ₹${a*.8} · CreatorSetu commission (20%): ₹${a*.2}`}
+function greet(){const h=new Date().getHours(),g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const city=localStorage.getItem('csCity')||'India';document.getElementById('greet').textContent=`${g}, ${city}! Telugu creators · local brands · all over India`}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j}
+async function submitForm(action,data,label){
+  try{await api({action,...data});alert(label+' received. CreatorSetu will contact you on WhatsApp.');load()}
+  catch(e){ // never lose an application: WhatsApp fallback to Srinivas
+    const msg=encodeURIComponent('Hi CreatorSetu, '+label+': '+Object.entries(data).map(([k,val])=>k+': '+val).join(', '));
+    if(confirm('Sending by WhatsApp instead. Continue?'))location.href=`https://wa.me/${WA}?text=${msg}`;
+  }}
+function applyTo(id,brand){const name=prompt('Your name');if(!name)return;const phone=prompt('Your WhatsApp number (hidden)');if(!phone)return;
+  submitForm('apply',{campaignId:id,name,phone,instagram:prompt('Instagram ID')||'',price:prompt('Your price (₹)')||''},'Apply for '+brand)}
+function render(){
+  const city=v('citySel');localStorage.setItem('csCity',city);greet();
+  const sort=a=>[...a].sort((x,y)=>(y.city===city)-(x.city===city));
+  const camps=sort(DB.campaigns.filter(c=>!cat||c.category===cat));
+  document.getElementById('campaigns').innerHTML=camps.length?camps.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span> ${c.city===city?'<span class="badge">In '+esc(city)+'</span>':''}<h3>${esc(c.brand)}</h3><p class="muted">${esc(c.city)} · Budget ₹${esc(c.budget)}</p><p>${esc(c.details)}</p><button class="btn p" onclick="applyTo('${c.id}','${esc(c.brand)}')">Apply</button></div>`).join(''):'<div class="card">No work posted yet. Salon, restaurant, software company, gym or events. Any business can post work.</div>';
+  const crs=sort(DB.creators.filter(c=>!cat||c.category===cat));
+  document.getElementById('creatorList').innerHTML=crs.length?crs.map(c=>`<div class="card"><span class="badge">${esc(c.category)}</span><h3>${esc(c.name)}</h3><p class="muted">${esc(c.instagram)} · ${esc(c.followers)} followers · ${esc(c.city)}</p><p>₹${esc(c.price)} per reel</p></div>`).join(''):'<div class="card">Creators joining soon. Join as Creator and show here.</div>';
+  document.getElementById('reviewList').innerHTML=DB.testimonials.length?DB.testimonials.map(t=>`<p><span class="stars">${'★'.repeat(t.stars)}</span> <b>${esc(t.name)}</b> (${esc(t.role)})<br>${esc(t.text)}</p>`).join(''):'<p class="muted">No reviews yet.</p>';
+}
+async function load(){try{DB=await (await fetch(API)).json()}catch(e){}render();if(location.hash==='#admin')adminView()}
+// ---- Admin (separate #admin link only, no public button) ----
+let token=localStorage.getItem('csAdmin')||'';
+async function adminView(){document.getElementById('admin').classList.remove('hide');
+  const el=document.getElementById('adminBody');
+  if(!token){el.innerHTML=`<p>${DB.pinSet?'Enter your PIN':'First time: set your 4 to 6 digit PIN'}</p><label>PIN<input id="pin" type="password" inputmode="numeric"></label><button class="btn p" onclick="adminLogin()">Open Admin Panel</button>`;return}
+  try{const d=await api({action:'adminData',token});
+    const steps=['Applied','Selected','Advance paid','Content posted','Completed'];
+    el.innerHTML=`<h3>Deal Room</h3>`+(d.applications.map(a=>`<div class="card"><b>${esc(a.name)}</b> ${esc(a.instagram)} · ${esc(a.phone)} · ₹${esc(a.price)}<br><select onchange="setStep('${a.id}',this.value)">${steps.map(s=>`<option ${s===a.step?'selected':''}>${s}</option>`).join('')}</select> Commission (20%): ₹${Math.round((+a.price||0)*.2)}</div>`).join('')||'<p>No applications yet.</p>')
+    +`<h3>Reviews waiting</h3>`+(d.testimonials.filter(t=>t.status==='pending').map(t=>`<div class="card"><b>${esc(t.name)}</b> (${esc(t.role)}) ${'★'.repeat(t.stars)}<p>${esc(t.text)}</p><button class="btn p" onclick="reviewT('${t.id}',true)">Approve</button><button class="btn" onclick="reviewT('${t.id}',false)">Reject</button></div>`).join('')||'<p>None.</p>')
+    +`<h3>Creators (${d.creators.length}) · Brands work (${d.campaigns.length})</h3>`
+    +d.creators.map(c=>`<p>${esc(c.name)} · ${esc(c.city)} · ${esc(c.phone)} <button onclick="delItem('${c.id}')">Delete</button></p>`).join('')
+    +d.campaigns.map(c=>`<p>${esc(c.brand)} · ${esc(c.city)} · ${esc(c.phone)} <button onclick="delItem('${c.id}')">Delete</button></p>`).join('')
+    +`<button class="btn" onclick="localStorage.removeItem('csAdmin');location.reload()">Logout</button>`;
+  }catch(e){token='';localStorage.removeItem('csAdmin');adminView()}}
+async function adminLogin(){try{const r=await api({action:DB.pinSet?'adminLogin':'adminSetup',pin:v('pin')});token=r.token;localStorage.setItem('csAdmin',token);adminView()}catch(e){alert('Wrong PIN or setup needed: '+e.message)}}
+async function setStep(id,step){await api({action:'setStep',token,id,step});adminView()}
+async function reviewT(id,approve){await api({action:'reviewTestimonial',token,id,approve});adminView()}
+async function delItem(id){if(confirm('Delete this?')){await api({action:'deleteItem',token,id});adminView()}}
+// init
+for(const id of['bCat','cCat'])document.getElementById(id).innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('citySel').innerHTML=CITIES.map(c=>`<option>${c}</option>`).join('');
+document.getElementById('citySel').value=localStorage.getItem('csCity')||'Hyderabad';
+document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="chip" onclick="cat=cat==='${c}'?'':'${c}';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===cat));render()">${c}</button>`).join('');
+calc();load();addEventListener('hashchange',()=>{if(location.hash==='#admin')adminView()});
+</script></body></html>
