@@ -355,7 +355,7 @@ document.getElementById('citySel').innerHTML=CITIES.map(c=>`<option>${c}</option
 document.getElementById('citySel').value=localStorage.getItem('csCity')||'All India';
 if(innerWidth<640)document.getElementById('postBtn').textContent='Post Free';
 const MQ=['Salon & Beauty','Restaurant & Cafe','Software & Apps','Events & Weddings','Gym & Fitness','Retail & Shops','Services','Reels','Stories','Shop Visits','UGC Videos','Local Brands'];
-document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span><img class="icimg" src="/creatorsetu/assets/icon-star.webp" alt=""> ${m}</span>`).join('');
+document.getElementById('mtrack').innerHTML=[...MQ,...MQ].map(m=>`<span>${m} &nbsp;•</span>`).join('');
 document.getElementById('faqs').innerHTML=[['Is posting free?','Yes. Brands post free and creators join free. CreatorSetu earns 20% commission only when a deal happens.'],
 ['How does payment work?','Brand pays 50% advance by UPI to CreatorSetu. Creator posts the reel. Brand pays balance. Creator gets 80%.'],
 ['Will my phone number show?','No. Numbers stay hidden. All contact is through CreatorSetu WhatsApp.'],
