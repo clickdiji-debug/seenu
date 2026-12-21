@@ -16,10 +16,11 @@ async function save(db) { await redis(['SET', KEY, JSON.stringify(db)]); }
 const hash = (s) => crypto.createHash('sha256').update('creatorsetu:' + s).digest('hex');
 const id = () => crypto.randomBytes(6).toString('hex');
 const clean = (s, n=200) => String(s ?? '').slice(0, n).trim();
+const cleanInsta = (s) => clean(s, 60).replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#\s]/)[0];
 function publicView(db) {
   return {
-    creators: db.creators.map(({ phone, whatsapp, ...c }) => c),
-    campaigns: db.campaigns.map(({ phone, whatsapp, ...c }) => c),
+    creators: db.creators.map(({ phone, whatsapp, instagram, ...c }) => c),
+    campaigns: db.campaigns.map(({ phone, whatsapp, instagram, ...c }) => c),
     testimonials: db.testimonials.filter(t => t.status === 'approved'),
     pinSet: !!db.pinHash,
   };
@@ -35,22 +36,22 @@ module.exports = async (req, res) => {
     const needAdmin = () => { if (!isAdmin) { res.status(401).json({ error: 'admin_login_needed' }); return true; } return false; };
     switch (b.action) {
       case 'joinCreator': {
-        const c = { id: id(), name: clean(b.name, 80), instagram: clean(b.instagram, 60), followers: clean(b.followers, 30), category: clean(b.category, 40), city: clean(b.city, 40), price: clean(b.price, 30), phone: clean(b.phone, 20), createdAt: Date.now() };
-        if (!c.name || !c.phone) return res.status(400).json({ error: 'name and phone needed' });
+        const c = { id: id(), name: clean(b.name, 80), instagram: cleanInsta(b.instagram), followers: clean(b.followers, 30), category: clean(b.category, 80), city: clean(b.city, 40), price: clean(b.price, 30), phone: clean(b.phone, 20), createdAt: Date.now() };
+        if (!c.name || !c.phone || !c.instagram) return res.status(400).json({ error: 'name, Instagram ID and phone needed' });
         db.creators.unshift(c); await save(db); return res.json({ ok: true });
       }
       case 'postCampaign': {
-        const c = { id: id(), brand: clean(b.brand, 80), category: clean(b.category, 40), city: clean(b.city, 40), budget: clean(b.budget, 30), details: clean(b.details, 500), phone: clean(b.phone, 20), createdAt: Date.now() };
+        const c = { id: id(), brand: clean(b.brand, 80), category: clean(b.category, 80), city: clean(b.city, 40), budget: clean(b.budget, 30), details: clean(b.details, 500), phone: clean(b.phone, 20), createdAt: Date.now() };
         if (!c.brand || !c.phone) return res.status(400).json({ error: 'brand and phone needed' });
         db.campaigns.unshift(c); await save(db); return res.json({ ok: true });
       }
       case 'apply': {
-        const a = { id: id(), campaignId: clean(b.campaignId, 30), name: clean(b.name, 80), instagram: clean(b.instagram, 60), phone: clean(b.phone, 20), price: clean(b.price, 30), step: 'Applied', createdAt: Date.now() };
+        const a = { id: id(), campaignId: clean(b.campaignId, 30), name: clean(b.name, 80), instagram: cleanInsta(b.instagram), phone: clean(b.phone, 20), price: clean(b.price, 30), step: 'Applied', createdAt: Date.now() };
         if (!a.name || !a.phone) return res.status(400).json({ error: 'name and phone needed' });
         db.applications.unshift(a); await save(db); return res.json({ ok: true });
       }
       case 'addTestimonial': {
-        const t = { id: id(), name: clean(b.name, 80), role: b.role === 'Brand' ? 'Brand' : 'Creator', stars: Math.min(5, Math.max(1, +b.stars || 5)), text: clean(b.text, 500), status: 'pending', createdAt: Date.now() };
+        const t = { id: id(), name: clean(b.name, 80), role: ['Brand','Creator','Video Editor'].includes(b.role) ? b.role : 'Creator', stars: Math.min(5, Math.max(1, +b.stars || 5)), text: clean(b.text, 500), status: 'pending', createdAt: Date.now() };
         if (!t.name || !t.text) return res.status(400).json({ error: 'name and review needed' });
         db.testimonials.unshift(t); await save(db); return res.json({ ok: true, pending: true });
       }
