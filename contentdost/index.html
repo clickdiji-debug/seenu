@@ -296,6 +296,23 @@ select option:hover{background:#24401a;color:#fff}
  .selectPill select,.selectPill select.in,.langPill select,.selectPill input[type=month]{min-height:52px;font-size:1rem;padding-left:3.2rem;padding-right:2.6rem;background-position:right .95rem center}
  .logo{font-size:1.05rem}
 }
+
+/* realistic glossy 3D dropdown icons — bigger and clear */
+.selectPill,.langPill{min-height:62px}
+.selectPill .selectIcon,.langPill .ic-globe{left:.95rem;width:34px;height:34px;border-radius:30%;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);filter:saturate(1.15) contrast(1.05)}
+.selectPill select,.selectPill select.in,.langPill select,.selectPill input[type=month]{min-height:60px;padding-left:4.15rem}
+.langPill{min-width:13.5rem}
+.tab .ic{width:30px;height:30px;vertical-align:-9px;filter:saturate(1.15)}
+.btn .ic{width:24px;height:24px}
+.marqueeTrack i.ic{width:24px;height:24px;vertical-align:-6px}
+.ic{filter:saturate(1.12) contrast(1.04)}
+@media(max-width:640px){
+ .selectPill,.langPill{min-height:58px}
+ .selectPill .selectIcon,.langPill .ic-globe{left:.8rem;width:30px;height:30px}
+ .selectPill select,.selectPill select.in,.langPill select,.selectPill input[type=month]{min-height:56px;padding-left:3.7rem}
+ .langPill{width:min(48vw,12rem)}
+ .tab .ic{width:26px;height:26px}
+}
 </style>
 </head>
 <body>
