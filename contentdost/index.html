@@ -331,6 +331,77 @@ select option:hover{background:#24401a;color:#fff}
  .langPill{width:min(46vw,11.5rem)}
  .tab .ic{width:1.25em;height:1.25em}
 }
+
+/* mobile polish — same dark green + lime identity, one-thumb friendly */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+img,svg,video{max-width:100%}
+.wrap{max-width:72rem}
+.hbar{gap:.6rem}
+.logo{white-space:nowrap}
+.chip{min-height:48px;padding:.6rem 1.05rem}
+.tab{min-height:52px}
+.eye{min-height:52px;min-width:64px}
+input[type=text],input[type=email],input[type=password],input[type=month]{min-height:54px;font-size:16px}
+textarea{font-size:16px;line-height:1.55}
+label{font-size:.95rem}
+.hint{font-size:.9rem;line-height:1.5}
+.hook{font-size:1rem}
+.scriptCard{padding:1.2rem}
+.timing{align-items:flex-start}
+.timing textarea{min-height:3.6rem}
+.copyRow{display:flex;flex-wrap:wrap;gap:.6rem}
+.copyRow .btn{flex:1 1 auto}
+.day{min-height:52px}
+.pop button{min-height:52px;width:100%;text-align:left}
+.faqPay summary,details summary{min-height:48px;display:flex;align-items:center}
+.footGrid a{display:inline-block;padding:.35rem 0}
+.rowBtns button{min-height:44px}
+.billToggle button{min-height:48px}
+.coClose{width:48px;height:48px}
+.method{min-height:56px}
+@media(max-width:760px){
+ .wrap{padding:0 14px}
+ .hero{padding-top:1.2rem}
+ .hero h1{font-size:2rem;line-height:1.15}
+ .hero p{font-size:1rem}
+ .badge{font-size:.72rem;padding:.4rem .8rem;white-space:normal;text-align:center}
+ .card{padding:1.05rem;border-radius:18px;margin:1rem 0}
+ .tabs{position:sticky;top:64px;z-index:40;margin:1rem -2px;padding:.35rem;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:.7rem .8rem;font-size:.92rem}
+ .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+ .chip{flex:1 1 42%}
+ .copyRow .btn{width:100%}
+ .scriptCard{padding:.95rem;border-radius:16px}
+ .timing{flex-direction:column;gap:.35rem}
+ .tpill{flex:none;align-self:flex-start;padding:.3rem .8rem}
+ .timing textarea{width:100%}
+ .hook{padding:.8rem .85rem}
+ .calGrid{gap:.32rem}
+ .day{min-height:54px;border-radius:12px;font-size:.95rem;padding:.4rem .1rem}
+ .day small{font-size:.66rem;line-height:1.2}
+ .dow{font-size:.72rem}
+ .priceCard{padding:1.2rem}
+ .trustRow{grid-template-columns:1fr 1fr}
+ .userBar{gap:.5rem}
+ .userBar .btn{margin-left:auto}
+ footer{padding-bottom:3rem}
+}
+@media(max-width:420px){
+ .wrap{padding:0 12px}
+ .hero h1{font-size:1.75rem}
+ .langPill{width:min(44vw,10.5rem)}
+ .logo{font-size:.98rem}
+ .tabs{top:60px}
+ .tab{font-size:.86rem;padding:.65rem .55rem}
+ .tab .ic{display:none}
+ .day{min-height:52px;font-size:.9rem}
+ .day small{font-size:.6rem}
+ .btn{white-space:normal}
+ .chip{flex-basis:46%;font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -799,6 +870,95 @@ function bindCopy(scope){scope.querySelectorAll('[data-copy]').forEach(b=>b.oncl
   const card=b.closest('.scriptCard,.card')||scope;
   const texts=[...card.querySelectorAll('textarea')].map(t=>t.value).join('\n');
   copyText(texts||card.innerText,b);});}
+/* script-quality:start — problem-first, humanised generation (no UI) */
+const NICHE=[
+ {id:'salon',match:/salon|hair|beauty|facial|bridal|makeup|spa/i,kw:'SALON',tags:'#salonindia #haircare #beautytips',
+  te:{aud:'salon ki velle vallu',pain:'Hair colour chesina rendu varalake fade aipothunda?',why:'Chala sarlu problem colour kaadu. Hair type chudakunda andhariki okate shade, okate process vadatame.',scene:'Ninna oka ammayi vachindi, photo chupinchi “naaku ee colour kavali” annadi. Kani thana hair already dry ga undi.',fix:'mundu hair condition chusi, tarvata shade select chesi, care kuda clear ga cheptham',result:'Colour even ga vasthundi, hair shine kuda clear ga kanipisthundi. Photo lo unna look ki daggaraga vasthundi.',check:['mee hair type enti','colour mundu treatment kavala leda','intlo ela care cheyyali']},
+  hi:{aud:'salon jaane wale',pain:'Hair colour karwane ke do hafte mein hi fade ho jata hai?',why:'Kai baar problem colour nahi hota. Hair type dekhe bina sab par ek hi shade, ek hi process use karna hota hai.',scene:'Kal ek ladki aayi, photo dikha kar boli “mujhe ye colour chahiye”. Lekin uske baal pehle se dry the.',fix:'pehle hair condition dekhte hain, phir shade select karke care bhi saaf batate hain',result:'Colour even aata hai, baalon ki shine bhi saaf dikhti hai. Photo wale look ke paas result milta hai.',check:['aapka hair type kya hai','colour se pehle treatment chahiye ya nahi','ghar par care kaise karni hai']},
+  ta:{aud:'salon poravanga',pain:'Hair colour panna rendu vaarathulaye fade aagidudha?',why:'Pala neram problem colour illa. Hair type paakaama ellarukkum ore shade, ore process use panradhu dhaan.',scene:'Nethu oru ponnu vandha, photo kaatti “enakku indha colour venum” sonna. Aana avaloda hair already dry-a irundhuchu.',fix:'munaadi hair condition paathu, apram shade select panni, care-um clear-a solrom',result:'Colour even-a varum, hair shine-um clear-a theriyum. Photo look-ku kitta result varum.',check:['unga hair type enna','colour munaadi treatment venuma vendaama','veetla eppadi care pannanum']},
+  en:{aud:'anyone going to a salon',pain:'Does your hair colour fade within two weeks?',why:'Often the problem is not the colour. It is using the same shade and process on every hair type.',scene:'Yesterday a girl showed me a photo and said, “I want this colour.” But her hair was already dry.',fix:'we check your hair condition first, then pick the shade and explain the care clearly',result:'The colour comes out even, the shine shows, and the result stays close to your photo.',check:['your hair type','whether you need treatment before colour','how to care for it at home']}},
+ {id:'restaurant',match:/restaurant|cafe|food|biryani|hotel|tiffin|bakery|dhaba|kitchen/i,kw:'FOOD',tags:'#foodindia #restaurantindia #foodreels',
+  te:{aud:'bayata tinaalante alochinche vallu',pain:'Biryani photo lo super, plate lo vachaka taste ledu — meeku kuda jariginda?',why:'Reason simple. Masala mundu ready chesina, rice fresh ga lekapothe first bite lone telisipothundi.',scene:'Ninna oka customer annadu, “Anna, photo chusi vacha, taste kuda alane undali.” First bite tarvata malli order chesadu.',fix:'order vachaka fresh ga prepare chesi, masala balance chusi, vedi vedi ga serve chestham',result:'First bite lone masala, rice, piece anni kalisi vasthayi. Photo chusi vachina vallu malli vastharu.',check:['food fresh ga prepare chesthara','spice mee taste ki adjust chesthara','family tho kurchune place unda']},
+  hi:{aud:'bahar khana khane wale',pain:'Biryani photo mein super, plate mein taste nahi — aapke saath bhi hua hai?',why:'Reason simple hai. Masala pehle se ready ho aur rice fresh na ho, toh pehle bite mein pata chal jata hai.',scene:'Kal ek customer bola, “Photo dekh kar aaya hoon, taste bhi waisa hi hona chahiye.” Pehle bite ke baad usne phir order kiya.',fix:'order aane par fresh prepare karke, masala balance dekh kar, garam serve karte hain',result:'Pehle bite mein masala, rice aur piece sab saath aata hai. Photo dekh kar aaye log phir aate hain.',check:['khana fresh banta hai ya nahi','spice aapke taste par adjust hota hai','family ke saath baithne ki jagah hai']},
+  ta:{aud:'veliya saapda poravanga',pain:'Biryani photo-la super, plate-la taste illa — ungalukkum nadandhirukka?',why:'Reason simple. Masala munaadiye ready, rice fresh illa na first bite-laye theriyum.',scene:'Nethu oru customer sonnaaru, “Photo paathu vandhen, taste-um appadiye irukkanum.” First bite apram marupadiyum order pannaaru.',fix:'order vandha apram fresh-a prepare panni, masala balance paathu, sooda serve panrom',result:'First bite-laye masala, rice, piece ellame serndhu varum. Photo paathu vandhavanga marupadiyum varuvaanga.',check:['food fresh-a prepare panraangala','spice unga taste-ku adjust panraangala','family oda ukkaara place irukka']},
+  en:{aud:'anyone who eats out',pain:'Biryani looks great in the photo, but the plate has no taste — happened to you?',why:'The reason is simple. If the masala sits ready and the rice is not fresh, the first bite tells you.',scene:'Yesterday a customer said, “I came seeing the photo, the taste should match.” After the first bite, he ordered again.',fix:'we prepare it fresh after your order, balance the masala, and serve it hot',result:'In the first bite, masala, rice and piece come together. People who came for the photo come back.',check:['is the food made fresh','can spice match your taste','is there space for your family']}},
+ {id:'software',match:/software|hrms|hr software|app|saas|crm|erp|attendance|payroll|website/i,kw:'DEMO',tags:'#hrms #smallbusinessindia #businesstools',
+  te:{aud:'team ni manage chese owners',pain:'Month end vachindante attendance, leave, salary — anni Excel lone na?',why:'Excel lo okka tappu jarigina, salary roju andharu meene adugutharu. Time antha checking lone pothundi.',scene:'Oka HR annaru, “Salary roju naaku phone aagadu.” Attendance okka chota, leave inko chota undatame reason.',fix:'attendance, leave, salary anni okka dashboard lo chupistham. Evaru vacharo, evaru leave lo unnaro okka click lo telusthundi',result:'Month end pani gantallo aipothundi, tappulu kuda mundhe kanipisthayi. HR ki phone tension thagguthundi.',check:['attendance ela mark avuthundi','leave approval evaru istharu','salary report ela vasthundi']},
+  hi:{aud:'team manage karne wale owners',pain:'Month end aate hi attendance, leave, salary — sab Excel mein hai kya?',why:'Excel mein ek galti ho jaye toh salary wale din sab aapko hi poochte hain. Saara time checking mein jata hai.',scene:'Ek HR ne kaha, “Salary wale din mera phone rukta nahi.” Attendance ek jagah, leave dusri jagah — yahi reason tha.',fix:'attendance, leave, salary sab ek dashboard mein dikhate hain. Kaun aaya, kaun leave par hai, ek click mein pata chalta hai',result:'Month end ka kaam ghanton mein khatam hota hai, galtiyaan pehle dikh jati hain. HR ka phone tension kam hota hai.',check:['attendance kaise mark hota hai','leave approval kaun deta hai','salary report kaise aata hai']},
+  ta:{aud:'team manage panra owners',pain:'Month end vandha attendance, leave, salary — ellame Excel-laya?',why:'Excel-la oru thappu nadandha, salary naal ellarum ungala dhaan kepaanga. Time ellame checking-laye pogum.',scene:'Oru HR sonnaanga, “Salary naal en phone nikkaadhu.” Attendance oru idam, leave innoru idam — adhaan reason.',fix:'attendance, leave, salary ellame oru dashboard-la kaatrom. Yaar vandha, yaar leave-la irukka, oru click-la theriyum',result:'Month end velai mani nerathula mudiyum, thappugalum munaadiye theriyum. HR phone tension koraiyum.',check:['attendance eppadi mark aagum','leave approval yaar kodupaanga','salary report eppadi varum']},
+  en:{aud:'owners who manage a team',pain:'Month end means attendance, leave and salary — all still in Excel?',why:'One mistake in Excel and on salary day everyone asks you. All your time goes in checking.',scene:'One HR told me, “On salary day my phone does not stop.” Attendance in one place, leave in another — that was the reason.',fix:'we show attendance, leave and salary in one dashboard. Who came, who is on leave — one click tells you',result:'Month-end work finishes in hours, and mistakes show up early. The HR phone tension comes down.',check:['how attendance is marked','who approves leave','how the salary report comes']}},
+ {id:'gym',match:/gym|fitness|weight|trainer|workout|yoga/i,kw:'GYM',tags:'#gymindia #fitnessindia #workout',
+  te:{aud:'gym start cheyyalani anukune vallu',pain:'Gym join ayyi rendu varalake aapesthunnara?',why:'Problem motivation kaadu. First day nunchi heavy workout, diet clear ga lekapothe body noppi, manasu aagipothundi.',scene:'Oka abbayi annadu, “Anna, nenu 3 sarlu join ayya, 3 sarlu aapesa.” Plan lekapovatame reason.',fix:'mee body, mee time batti simple plan istham. Daily em cheyyalo clear ga telusthundi',result:'Noppi thakkuva, habit strong avuthundi. Mirror lo difference meeru chustharu, aapali anipinchadu.',check:['trainer daily chusthara','diet mee intlo food tho ne na','plan mee time ki set avuthunda']},
+  hi:{aud:'gym start karne wale',pain:'Gym join karke do hafte mein chhod dete ho?',why:'Problem motivation nahi hai. Pehle din se heavy workout aur diet clear na ho, toh body dard aur mann ruk jata hai.',scene:'Ek ladka bola, “Bhaiya, main 3 baar join hua, 3 baar chhod diya.” Plan na hona hi reason tha.',fix:'aapki body aur time ke hisaab se simple plan dete hain. Roz kya karna hai, saaf pata chalta hai',result:'Dard kam, habit strong hoti hai. Mirror mein difference dikhta hai, chhodne ka mann nahi karta.',check:['trainer roz dekhta hai ya nahi','diet ghar ke khane se hi hai','plan aapke time par set hota hai']},
+  ta:{aud:'gym start panna ninaikravanga',pain:'Gym join panni rendu vaarathula niruthidreengala?',why:'Problem motivation illa. First day-laye heavy workout, diet clear illa na body vali, manasu ninnudum.',scene:'Oru paiyan sonnaan, “Anna, naan 3 times join pannen, 3 times niruthiten.” Plan illadhadhu dhaan reason.',fix:'unga body, unga time paathu simple plan kodukrom. Daily enna pannanum clear-a theriyum',result:'Vali koraiyum, habit strong aagum. Mirror-la difference theriyum, nirutha thonaadhu.',check:['trainer daily paapaara','diet veetu food oda dhaana','plan unga time-ku set aaguma']},
+  en:{aud:'anyone starting the gym',pain:'Join the gym and stop within two weeks?',why:'The problem is not motivation. Heavy workouts from day one and no clear diet — body pains, mind stops.',scene:'One boy told me, “I joined 3 times, I stopped 3 times.” Having no plan was the reason.',fix:'we give a simple plan for your body and your time. What to do daily becomes clear',result:'Less pain, stronger habit. You see the difference in the mirror and do not feel like stopping.',check:['does the trainer watch you daily','is the diet from home food','does the plan fit your time']}},
+ {id:'cctv',match:/cctv|camera|surveillance|security/i,kw:'CAMERA',tags:'#cctv #shopsecurity #smallbusinessindia',
+  te:{aud:'shop owners',pain:'Shop close chesaka lopala em jaruguthundo meeku telusa?',why:'Camera undi kuda phone lo chudakapothe, problem jarigaka matrame telusthundi. Appudu late aipothundi.',scene:'Oka shop anna annadu, “Camera undi, kani nenu intlo nunchi chudaledu.” Ade pedda problem.',fix:'camera ni mee phone ki connect chestham. Shop ekkada unna, meeru live ga chudochu',result:'Night ayina, bayata unna, shop mee phone lone. Tension thagguthundi, staff kuda careful ga untaru.',check:['phone lo live chudochha','night time clear ga kanipisthunda','recording enni rojulu untundi']},
+  hi:{aud:'shop owners',pain:'Shop band hone ke baad andar kya hota hai, aapko pata hai?',why:'Camera hote hue bhi phone par na dekh pao, toh problem hone ke baad hi pata chalta hai. Tab late ho jata hai.',scene:'Ek shop wale bhaiya bole, “Camera hai, lekin ghar se dekh nahi pata.” Yahi badi problem thi.',fix:'camera ko aapke phone se connect karte hain. Shop kahin bhi ho, aap live dekh sakte ho',result:'Raat ho ya bahar ho, shop aapke phone mein. Tension kam, staff bhi careful rehte hain.',check:['phone par live dikhta hai','raat ko clear dikhta hai','recording kitne din rehti hai']},
+  ta:{aud:'shop owners',pain:'Shop close panna apram ulla enna nadakkudhu ungalukku theriyuma?',why:'Camera irundhum phone-la paaka mudiyaati, problem nadandha apram dhaan theriyum. Appo late aagidum.',scene:'Oru shop anna sonnaaru, “Camera irukku, aana veetla irundhu paaka mudiyala.” Adhaan periya problem.',fix:'camera-va unga phone-ku connect panrom. Shop enga irundhaalum neenga live-a paakalaam',result:'Night aanaalum, veliya irundhaalum, shop unga phone-laye. Tension koraiyum, staff-um careful-a irupaanga.',check:['phone-la live paakalaama','night clear-a theriyuma','recording ethana naal irukkum']},
+  en:{aud:'shop owners',pain:'After your shop closes, do you know what happens inside?',why:'Even with a camera, if you cannot see it on your phone, you learn only after a problem. Then it is late.',scene:'One shop owner said, “I have a camera, but I cannot watch from home.” That was the real problem.',fix:'we connect the camera to your phone. Wherever the shop is, you watch it live',result:'Night or away, your shop is on your phone. Less tension, and staff stay careful too.',check:['can you watch live on phone','is night view clear','how many days recording stays']}},
+ {id:'realestate',match:/real estate|flat|plot|apartment|property|villa/i,kw:'VISIT',tags:'#realestateindia #flatsindia #property',
+  te:{aud:'illu konalani chuse vallu',pain:'Flat photo lo bagundi, velli chusthe area nachatleda?',why:'Photo lo room matrame kanipisthundi. Water, road, daily needs daggara unnaya leda teliyadu.',scene:'Oka family 4 flats chusindi, anni photo lone bagunnayi. Vellaka okkati kuda set kaledu.',fix:'mundu area, water, road anni clear ga cheppi, tarvata visit ki teesukeltham',result:'Time waste kadu, nachina illu matrame chustharu. Decision kuda tension lekunda teesukuntaru.',check:['water daily vasthunda','school, market daggara unnaya','papers clear ga unnaya']},
+  hi:{aud:'ghar khareedne wale',pain:'Flat photo mein accha, jaakar dekho toh area pasand nahi aata?',why:'Photo mein sirf room dikhta hai. Paani, road, roz ki cheezein paas hain ya nahi, pata nahi chalta.',scene:'Ek family ne 4 flat dekhe, sab photo mein acche the. Jaane par ek bhi set nahi hua.',fix:'pehle area, paani, road sab saaf bata kar, phir visit par le jate hain',result:'Time waste nahi, sirf pasand wala ghar dekhte ho. Decision bhi bina tension lete ho.',check:['paani roz aata hai','school, market paas hai','papers clear hain']},
+  ta:{aud:'veedu vaanga paakravanga',pain:'Flat photo-la nalla irukku, poi paatha area pidikkalaya?',why:'Photo-la room mattum theriyum. Water, road, daily needs kitta irukka theriyaadhu.',scene:'Oru family 4 flats paathaanga, ellame photo-la nalla irundhuchu. Pona apram onnum set aagala.',fix:'munaadi area, water, road ellame clear-a solli, apram visit-ku kootitu porom',result:'Time waste illa, pidicha veedu mattum paapeenga. Decision-um tension illaama edupeenga.',check:['water daily varuma','school, market kitta irukka','papers clear-a irukka']},
+  en:{aud:'anyone buying a home',pain:'Flat looks good in photos, but the area disappoints when you visit?',why:'Photos show only the room. Water, roads, daily needs nearby — you never learn that.',scene:'One family saw 4 flats, all good in photos. On visiting, not one worked for them.',fix:'we tell you area, water and roads clearly first, then take you for the visit',result:'No wasted time, you see only homes that fit. Decisions happen without tension.',check:['does water come daily','are school and market near','are the papers clear']}}
+];
+const GENERIC={
+ te:{aud:'ee vishayam teliyani vallu',pain:t=>t+' gurinchi inka confusion unda?',why:'Chala mandi details teliyakunda decide chestharu, tarvata tension padatharu.',scene:'Ninna okkaru adigaru, “Idi nijam ga use avuthunda?” ani. Nenu chupinchaka ardham ayindi annaru.',fix:t=>'simple ga cheppalante, '+t,result:'Meeku time save avuthundi, pani kuda clear ga aipothundi. Doubt lekunda decide cheyochu.',check:['meeku em kavalo clear ga unda','details anni mundhe telusa','tarvata support untunda']},
+ hi:{aud:'jinhe ye baat nahi pata',pain:t=>t+' ko lekar ab bhi confusion hai?',why:'Bahut log details jaane bina decide karte hain, phir tension lete hain.',scene:'Kal kisi ne poocha, “Ye sach mein kaam aata hai?” Maine dikhaya toh bola, ab samajh aaya.',fix:t=>'simple shabdon mein, '+t,result:'Aapka time bachta hai, kaam bhi saaf ho jata hai. Bina doubt decide kar sakte ho.',check:['aapko kya chahiye, saaf hai','details pehle se pata hain','baad mein support milega']},
+ ta:{aud:'indha vishayam theriyaadhavanga',pain:t=>t+' pathi innum confusion irukka?',why:'Neraya per details theriyaama decide panraanga, apram tension padraanga.',scene:'Nethu oruthar kettaaru, “Idhu unmaiya use aaguma?” Naan kaatina apram purinjiduchu sonnaaru.',fix:t=>'simple-a sollanum na, '+t,result:'Ungalukku time save aagum, velaiyum clear-a mudiyum. Doubt illaama decide panlaam.',check:['ungalukku enna venum clear-a irukka','details ellame munaadi theriyuma','apram support irukkuma']},
+ en:{aud:'anyone who does not know this yet',pain:t=>'Still confused about '+t+'?',why:'Many people decide without knowing the details, then feel the tension later.',scene:'Yesterday someone asked me, “Does this really help?” After I showed them, they said now it is clear.',fix:t=>'in simple words, '+t,result:'You save time and the work gets done clearly. You can decide without doubt.',check:['is what you need clear','do you know all details first','will support come later']}
+};
+const TALK={
+ te:{mistake:'Chala mandi chese tappu okkate — mundu adagakunda decide cheyyadam.',audHook:a=>a+' ayithe, ee okka vishayam mundu telusukondi.',offerHook:o=>o+' — kani mundu full ga chudandi, tarvata decide cheyyandi.',checkHook:'Konadaniki mundu ee 3 vishayalu adagandi, dabbulu waste kadu.',direct:a=>a+', nenu direct ga chepthunna. Chuttu tirigi matladanu.',storyTurn:'Appudu nenu okkate chesa — mundu problem enti ani clear ga chusa.',cta:k=>'Meeku kuda kavali ante comment lo "'+k+'" ani petti, nenu details pampistha.',captionQ:'Meeku kuda ee problem unda? Comment lo cheppandi.',pinned:'Meeku inka doubt unte ikkade adagandi, nenu reply istha.',extra:['Photo lo chupistha, meeru difference clear ga chudochu.','Hurry cheyyakandi, mundu ardham chesukondi, tarvata decide cheyyandi.','Mee friend ki kuda ee problem unte, ee video share cheyyandi.','Save chesukondi, kavalsinappudu malli chudochu.','Details anni clear ga adagandi, appude dabbulu pettali.','Nenu cheppedi nammakandi, mee kannula chusi decide cheyyandi.']},
+ hi:{mistake:'Bahut log ek hi galti karte hain — pehle pooche bina decide karna.',audHook:a=>a+' ho toh, ye ek baat pehle jaan lo.',offerHook:o=>o+' — lekin pehle poora dekho, phir decide karo.',checkHook:'Khareedne se pehle ye 3 baatein pooch lo, paisa waste nahi hoga.',direct:a=>a+', main seedha bol raha hoon. Ghuma kar baat nahi karunga.',storyTurn:'Tab maine ek hi kaam kiya — pehle problem kya hai, saaf dekha.',cta:k=>'Aapko bhi chahiye toh comment mein "'+k+'" likho, main details bhej dunga.',captionQ:'Aapko bhi ye problem hai? Comment mein batao.',pinned:'Aur doubt ho toh yahin pooch lo, main reply dunga.',extra:['Photo mein dikhata hoon, difference saaf dekh sakte ho.','Jaldi mat karo, pehle samjho, phir decide karo.','Dost ko bhi ye problem ho toh ye video share karo.','Save kar lo, jab chahiye phir dekh sakte ho.','Details saaf pooch lo, tabhi paisa lagana chahiye.','Meri baat mat maano, apni aankhon se dekh kar decide karo.']},
+ ta:{mistake:'Neraya per panra thappu onne onnu — munaadi kekaama decide panradhu.',audHook:a=>a+' na, indha oru vishayam munaadi therinjukonga.',offerHook:o=>o+' — aana munaadi full-a paarunga, apram decide pannunga.',checkHook:'Vaanguradhukku munaadi indha 3 vishayam kelunga, kasu waste aagaadhu.',direct:a=>a+', naan direct-a solren. Suthi valaichi pesa maaten.',storyTurn:'Appo naan onne onnu pannen — munaadi problem enna clear-a paathen.',cta:k=>'Ungalukkum venum na comment-la "'+k+'" podunga, naan details anupuren.',captionQ:'Ungalukkum indha problem irukka? Comment-la sollunga.',pinned:'Innum doubt irundha ingaye kelunga, naan reply panren.',extra:['Photo-la kaatren, difference clear-a paakalaam.','Avasaram padaadhinga, munaadi purinjukonga, apram decide pannunga.','Friend-kum indha problem irundha indha video share pannunga.','Save pannikonga, thevai padum podhu marupadiyum paakalaam.','Details ellame clear-a kelunga, appodhaan kasu podanum.','Naan solradha nambaadhinga, unga kannala paathu decide pannunga.']},
+ en:{mistake:'Most people make one mistake — deciding before asking.',audHook:a=>a+', know this one thing first.',offerHook:o=>o+' — but watch fully first, then decide.',checkHook:'Before you buy, ask these 3 things. Your money will not waste.',direct:a=>a+', I will say it directly. No roundabout talk.',storyTurn:'Then I did one thing — I looked clearly at what the problem was.',cta:k=>'If you want this too, comment "'+k+'" and I will send the details.',captionQ:'Do you have this problem too? Tell me in the comments.',pinned:'Any more doubts, ask here. I will reply.',extra:['I will show it in the photo, you can see the difference clearly.','Do not hurry. Understand first, then decide.','If your friend has this problem too, share this video.','Save this, you can watch again when you need it.','Ask every detail clearly, only then spend your money.','Do not take my word. See with your own eyes and decide.']}
+};
+function scriptLangKey(name){return name.startsWith('Telugu')||name==='Only Telugu'?'te':name.startsWith('Hindi')||name==='Only Hindi'?'hi':name.startsWith('Tamil')?'ta':'en';}
+function cleanTopic(t){return t.replace(/\s+/g,' ').trim().replace(/[.\s]+$/,'');}
+function wordCount(s){return s.split(/\s+/).filter(Boolean).length;}
+function buildScripts(o){
+  const topic=cleanTopic(o.topic),audIn=(o.aud||'').trim(),offer=(o.offer||'').trim();
+  const lk=scriptLangKey(o.langName||'Only English'),T=TALK[lk];
+  const niche=NICHE.find(n=>n.match.test(topic))||null;
+  const N=niche?niche[lk]:null,G=GENERIC[lk];
+  const short=topic.length>64?topic.slice(0,64).replace(/\s+\S*$/,''):topic;
+  const aud=audIn||(N?N.aud:G.aud);
+  const pain=N?N.pain:G.pain(short);
+  const why=N?N.why:G.why, scene=N?N.scene:G.scene;
+  const fix=N?N.fix:G.fix(short.charAt(0).toLowerCase()+short.slice(1));
+  const result=N?N.result:G.result, check=N?N.check:G.check;
+  const kw=niche?niche.kw:'START';
+  const offerLine=offer?(lk==='te'?'Ippudu '+offer+'.':lk==='hi'?'Abhi '+offer+'.':lk==='ta'?'Ippo '+offer+'.':'Right now, '+offer+'.'):'';
+  const cap=a=>a.charAt(0).toUpperCase()+a.slice(1);
+  const hooks=[pain,T.mistake,(scene.match(/^.*?[.?”]+(?=\s|$)/)||[scene])[0],T.audHook(cap(aud)),offer?T.offerHook(offer):T.checkHook];
+  const funny=o.tone==='Funny'?(lk==='te'?'Navvuthu chepthunna kani vishayam nijam. ':lk==='hi'?'Hans kar bol raha hoon, lekin baat sach hai. ':lk==='ta'?'Sirichite solren, aana vishayam unmai. ':'I am smiling, but this is true. '):'';
+  let angles=[
+   {name:'Script 1 · Problem → solution',cam:'Face camera, pain line big on screen. Show the problem first, then your work.',
+    lines:[pain,why,cap(fix)+'.',result+(offerLine?' '+offerLine:''),T.cta(kw)]},
+   {name:'Script 2 · Real-life story',cam:'Start mid-scene, like telling a friend. Show the place/person, then the result.',
+    lines:[scene,funny+T.storyTurn,cap(fix)+'.',result+(offerLine?' '+offerLine:''),T.cta(kw)]},
+   {name:'Script 3 · Direct & practical',cam:'Count 1-2-3 on fingers. Each check line on screen, big and clear.',
+    lines:[T.direct(cap(aud)),'1. '+cap(check[0])+'. 2. '+cap(check[1])+'.','3. '+cap(check[2])+'. '+cap(fix)+'.',(offerLine?offerLine+' ':'')+result,T.cta(kw)]}
+  ];
+  const target=o.len===30?[60,80]:o.len===45?[92,114]:[126,152];
+  angles.forEach((a,ai)=>{
+    let i=(o.seed||0)+ai*2,guard=0;
+    while(wordCount(a.lines.join(' '))<target[0]&&guard++<8){
+      const s=T.extra[i++%T.extra.length];
+      if(wordCount(a.lines.join(' '))+wordCount(s)>target[1])break;
+      const li=1+(guard%3);a.lines[li]=a.lines[li]+' '+s;
+    }
+    a.words=wordCount(a.lines.join(' '));
+  });
+  const stop=new Set(['with','from','your','this','that','offer','free','india','best','good','service','services','near','home']);
+  const kws=[...new Set(topic.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3&&!stop.has(w)))].slice(0,4).map(w=>'#'+w);
+  const tags=[...new Set([...kws,...((niche?niche.tags:'#smallbusinessindia #creatorindia').split(' '))])].slice(0,8).join(' ');
+  const caption=pain+'\n'+cap(fix)+'.'+(offer?'\n'+offer:'')+'\n'+T.captionQ;
+  return {hooks,angles,caption,tags,cta:T.cta(kw),pinned:T.pinned,cover:pain.replace(/\?$/,'').slice(0,48),short};
+}
+/* script-quality:end */
 /* ---------- reel scripts ---------- */
 document.querySelectorAll('#topicChips .chip').forEach(c=>c.onclick=()=>{$('topic').value=c.textContent;});
 function genScripts(){
@@ -806,35 +966,22 @@ function genScripts(){
   const topic=$('topic').value.trim(),aud=$('audience').value.trim(),offer=$('offer').value.trim();
   if(!topic){msg('scriptMsg','Please write your topic or business in simple words.','err');return;}
   clearMsg('scriptMsg');
-  const L=langPack($('contentLang').value),len=+$('reelLen').value,tone=$('tone').value;
-  const h=hashStr(topic+seed),short=topic.length>70?topic.slice(0,70)+'…':topic;
-  const hooks=[
-    pick(L.open,h)+' '+short,
-    (aud?aud+', ':'')+pick(['idi meekosame.','this one is for you.','meeku teliyani vishayam.'],h+1)+' '+short,
-    pick(['Nenu kuda first nammaledu.','I also did not believe first.','Try chesaka ardham ayindi.'],h+2)+' '+short,
-    (offer?offer+' — ':'')+pick(['kani mundu idi chudandi.','but first watch this.','full details video lone.'],h+3),
-    pick(['3 seconds lo cheptha, enduku ani.','In 3 seconds, why this matters.','Last varaku chudandi, surprise undi.'],h+4)+' '+short
-  ];
+  const len=+$('reelLen').value,tone=$('tone').value;
+  const R=buildScripts({topic,aud,offer,langName:$('contentLang').value,len,tone,seed});
+  const hooks=R.hooks,angles=R.angles;
   const seg=len===30?[[0,3],[3,9],[9,16],[16,23],[23,30]]:len===45?[[0,3],[3,12],[12,24],[24,36],[36,45]]:[[0,4],[4,16],[16,32],[32,48],[48,60]];
-  const angles=[
-    {name:'Script 1 · Direct & honest',lines:[hooks[0],pick(L.mid,h)+' '+topic,(aud?'Meeru '+aud+' ayithe, idi meeku chala use avuthundi.':'Idi chala mandiki use avuthundi.'),(offer?'Ippudu offer kuda undi: '+offer+'.':'Details kosam message cheyyandi.'),L.cta]},
-    {name:'Script 2 · Daily-life story',lines:[hooks[2],'Ninna okkaru adigaru, "idi nijamena?" ani. Nenu chupincha, vallu shock ayyaru.',topic+' — simple ga cheppalante, time save, tension ledu.',(offer?offer+'. Kani hurry cheyyakandi, mundu ardham chesukondi.':'Mundu ardham chesukondi, tarvata decide cheyyandi.'),L.cta]},
-    {name:'Script 3 · Question style',lines:[hooks[1],'Meeku kuda ee problem unda? Ayithe ee video save chesukondi.',topic+'. Step by step chudandi, entha easy oo.',(offer?'Price kuda clear ga chepthunna: '+offer+'.':'Price kosam DM cheyyandi, clear ga cheptham.'),L.cta]}
-  ];
-  const caption=short+'\n'+(offer?offer+'\n':'')+L.cta;
-  const tags=hashtags(topic,$('contentLang').value);
   let html='<div class="card"><h2 style="margin-top:0"><i class="ic ic-hook " aria-hidden="true"></i>5 hooks — pick your favourite</h2>';
   hooks.forEach((x,i)=>{html+='<div class="hook"><b>'+(i+1)+'.</b> '+esc(x)+(i===0?'<span class="bestTag">BEST PICK</span>':'')+'</div>';});
   html+='<p class="hint">Tone: '+esc(tone)+' · Language: '+esc($('contentLang').value)+' · Edit any line below, it is yours.</p></div>';
-  angles.forEach((a,ai)=>{
+  angles.forEach((a)=>{
     html+='<div class="scriptCard"><h3 style="margin-top:0">'+esc(a.name)+'</h3>';
     a.lines.forEach((line,i)=>{html+='<div class="timing"><span class="tpill">'+seg[i][0]+'–'+seg[i][1]+'s</span><textarea>'+esc(line)+'</textarea></div>';});
-    html+='<p class="hint">Camera: face camera, eye level, bright light. On-screen text: first hook line, big and clear. Cover text: '+esc(short.slice(0,42))+'</p>';
+    html+='<p class="hint">Camera: '+esc(a.cam)+' Cover text: '+esc(R.cover)+'</p>';
     html+='<div class="copyRow">'+copyBtn('Copy this script')+'</div></div>';
   });
-  html+='<div class="card"><h3 style="margin-top:0"><i class="ic ic-caption " aria-hidden="true"></i>Caption + hashtags</h3><textarea id="capOut">'+esc(caption+'\n\n'+tags)+'</textarea>'
-    +'<label>CTA</label><textarea>'+esc(L.cta+' DM "START" / WhatsApp +91 94927 27646')+'</textarea>'
-    +'<label>Pinned comment</label><textarea>'+esc('Meeku ee topic meeda inka doubts unte, comment lo adagandi. Nenu reply istha.')+'</textarea>'
+  html+='<div class="card"><h3 style="margin-top:0"><i class="ic ic-caption " aria-hidden="true"></i>Caption + hashtags</h3><textarea id="capOut">'+esc(R.caption+'\n\n'+R.tags)+'</textarea>'
+    +'<label>CTA</label><textarea>'+esc(R.cta)+'</textarea>'
+    +'<label>Pinned comment</label><textarea>'+esc(R.pinned)+'</textarea>'
     +'<div class="copyRow">'+copyBtn('Copy caption + hashtags')+'</div></div>';
   $('scriptOut').innerHTML=html;bindCopy($('scriptOut'));
   $('scriptOut').scrollIntoView({behavior:'smooth'});
