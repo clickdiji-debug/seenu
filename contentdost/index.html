@@ -402,7 +402,37 @@ label{font-size:.95rem}
  .chip{flex-basis:46%;font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* personal top for logged-in users + UX polish v2 */
+html.hasSession #promoHero,html.hasSession #authCard{display:none!important}
+html.hasSession #userBar{display:flex}
+body.logged-in #promoHero{display:none!important}
+.personalHero{flex-direction:column;align-items:stretch;gap:.55rem;margin:1.4rem 0 1rem;padding:1.5rem 1.6rem;border-radius:22px;background:radial-gradient(420px 200px at 90% -20%,rgba(142,230,63,.28),transparent 65%),linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(142,230,63,.35);box-shadow:var(--shadow-sm)}
+.personalTop{display:flex;align-items:flex-start;gap:1rem}
+.personalWish{color:var(--lime);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem}
+.personalHero h2{margin:.15rem 0 0;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
+.motivation{margin:.2rem 0 .3rem;font-size:1.08rem;line-height:1.55;color:var(--text);max-width:38rem}
+.personalMeta{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.personalMeta .pillTag{font-size:.85rem;padding:.45rem .85rem}
+#logoutBtn{min-height:48px;margin-left:auto;padding:.65rem 1.2rem}
+.tabs{scroll-margin-top:76px}
+.panel{scroll-margin-top:132px}
+.btn{min-height:52px}
+.tab{flex:1 1 0;justify-content:center}
+footer{padding-bottom:calc(2.5rem + env(safe-area-inset-bottom))}
+.wa{bottom:calc(1rem + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ .personalHero{margin:1rem 0 .8rem;padding:1.15rem 1.05rem;border-radius:19px}
+ .motivation{font-size:1rem}
+ .tabs{box-shadow:0 10px 26px rgba(0,0,0,.35)}
+ .tab{flex:1 1 0}
+}
+@media(max-width:420px){
+ .personalTop{gap:.6rem}
+ #logoutBtn{padding:.6rem .9rem}
+ .personalHero h2{font-size:1.65rem}
+}
 </style>
+<script>try{if(localStorage.getItem('cd_token'))document.documentElement.classList.add('hasSession')}catch(e){}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -423,7 +453,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></header>
 
 <main id="siteMain" class="wrap">
-  <section class="hero">
+  <section class="hero" id="promoHero">
     <span class="badge" data-i18n="badge">ALL INDIA CREATORS, STARTUPS + COMPANIES</span>
     <h1 data-i18n="hero">Reel script, monthly calendar, <span class="hl">post ready.</span></h1>
     <p data-i18n="heroSub">Tell your topic or business in simple words. Get 5 hooks, 3 humanised scripts to choose, captions, hashtags and a full month plan — in your language mixed with English, like real people speak.</p>
@@ -473,11 +503,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </details>
   </section>
 
-  <div class="userBar" id="userBar">
-    <b id="userHello"></b><span class="pillTag" id="userStatus"></span>
-    <span class="sp" style="flex:1"></span>
-    <button class="btn ghost small" id="logoutBtn">Logout</button>
-  </div>
+  <section class="userBar personalHero" id="userBar" aria-label="Your Content Dost">
+    <div class="personalTop">
+      <div>
+        <div class="personalWish" id="personalWish">Good morning</div>
+        <h2 id="userHello">Welcome back</h2>
+      </div>
+      <button class="btn ghost small" id="logoutBtn">Logout</button>
+    </div>
+    <p class="motivation" id="motivationLine"></p>
+    <div class="personalMeta"><span class="pillTag" id="userStatus"></span></div>
+  </section>
 
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="scripts"><i class="ic ic-reel " aria-hidden="true"></i><span data-i18n="tabScripts">Reel Scripts</span></button>
@@ -729,12 +765,42 @@ async function api(body){
   return d;
 }
 document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Show':'Hide';});
+const MOTIVATION=[
+ 'One good post today is better than waiting for a perfect post tomorrow.',
+ 'Your next customer may be watching silently. Keep showing up.',
+ 'Small daily content builds big trust. Start with one reel today.',
+ 'Do not compare your Day 1 with someone else\'s Day 100. Post your Day 1.',
+ 'People buy from pages they remember. Help them remember you today.',
+ 'A simple real video beats a polished video that never gets posted.',
+ 'Your shop, your work, your story — nobody can copy that. Show it.',
+ 'Consistency is your free advertisement. One post at a time.',
+ 'Today\'s small effort can become tomorrow\'s enquiry.',
+ 'Speak like you speak to a customer in your shop. That is enough.',
+ 'Views will come and go. Trust stays. Build trust today.',
+ 'Plan the month once, then post without daily tension.',
+ 'Your audience does not need perfection. They need to see you regularly.',
+ 'One clear offer, said simply, can bring real calls.',
+ 'Shoot it on your phone. Real is better than ready.',
+ 'Every big page once had zero followers and one brave first post.',
+ 'Help one person today with your content. That is good marketing.',
+ 'Do not wait for motivation. Post first, motivation will follow.'
+];
+function motivationIndex(now){return Math.floor((now||Date.now())/(20*60*1000))%MOTIVATION.length;}
 function greet(){const h=new Date().getHours();const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  $('greet').textContent=g+(user?', '+user.name.split(' ')[0]:'');}
+  $('greet').textContent=g+(user?', '+user.name.split(' ')[0]:'');
+  if($('personalWish'))$('personalWish').textContent=g;
+  if($('motivationLine'))$('motivationLine').textContent=MOTIVATION[motivationIndex()];}
+let motivationTimer=null;
+function scheduleMotivation(){if(motivationTimer)return;
+  const step=20*60*1000,wait=step-(Date.now()%step)+120;
+  motivationTimer=setTimeout(()=>{motivationTimer=null;greet();scheduleMotivation();},wait);}
 function showUser(){
-  greet();
+  greet();scheduleMotivation();
+  document.body.classList.toggle('logged-in',!!user);
+  document.body.classList.toggle('logged-out',!user);
+  document.documentElement.classList.toggle('hasSession',!!user);
   if(user){$('authCard').classList.add('hidden');$('userBar').classList.add('on');
-    $('userHello').textContent='Hi, '+user.name;
+    $('userHello').textContent=user.name;
     $('userStatus').textContent=user.locked?'Locked':user.accessGranted?'Full access ✓':user.hasAccess?('Free trial · '+user.trialDaysLeft+' days left'):'Trial finished · choose a plan';
   }else{$('authCard').classList.remove('hidden');$('userBar').classList.remove('on');}
 }
@@ -758,7 +824,7 @@ $('resetBtn').onclick=async()=>{clearMsg('globalMsg');
     localStorage.setItem('cd_token',d.token);user=d.user;showUser();msg('globalMsg','New PIN set. Welcome back, '+user.name+'!','ok');
   }catch(e){msg('globalMsg',e.message,'err');}};
 $('logoutBtn').onclick=async()=>{try{await api({action:'logout',token:token()});}catch(e){}
-  localStorage.removeItem('cd_token');user=null;showUser();};
+  localStorage.removeItem('cd_token');user=null;clearMsg('globalMsg');showUser();window.scrollTo({top:0,behavior:'smooth'});};
 function needAccess(msgId){
   if(!user){msg(msgId,'Please login or start your 15 days free first (top of this page).','err');window.scrollTo({top:0,behavior:'smooth'});return false;}
   if(!user.hasAccess){msg(msgId,'Your free days are finished or account is locked. Choose a plan in Prices and WhatsApp +91 94927 27646 — we will give access to your email.','err');return false;}
